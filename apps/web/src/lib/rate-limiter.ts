@@ -111,6 +111,9 @@ export const RATE_LIMITS = {
   // Messaging & Social
   MESSAGES: { requests: 50, windowMs: 60 * 1000 }, // 50 per minute
   MATCHES: { requests: 10, windowMs: 60 * 60 * 1000 }, // 10 per hour (free users)
+  FEED: { requests: 60, windowMs: 60 * 60 * 1000 }, // 60 per hour
+  FEED_ACTION: { requests: 100, windowMs: 60 * 60 * 1000 }, // 100 per hour
+  MATCHES_READ: { requests: 100, windowMs: 60 * 60 * 1000 }, // 100 per hour
 
   // Photos & Media
   PHOTO_UPLOAD: { requests: 20, windowMs: 60 * 60 * 1000 }, // 20 per hour

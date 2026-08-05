@@ -4,6 +4,7 @@ import { getValidClerkSession } from '@/lib/auth'
 import { sql } from 'drizzle-orm'
 import { ensureCurrentUserByClerkId } from '@/lib/current-user'
 import { getBlockedUserIdsBidirectional } from '@/lib/user-blocks'
+import { applyRateLimit } from '@/lib/rate-limit-middleware'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,6 +14,11 @@ export async function GET(req: NextRequest) {
 
   const currentUser = await ensureCurrentUserByClerkId(userId)
   if (!currentUser) return NextResponse.json({ error: 'User not found' }, { status: 404 })
+
+  const rateLimit = await applyRateLimit(currentUser.id, 'MATCHES_READ')
+  if (!rateLimit.allowed) {
+    return rateLimit.response ?? NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 })
+  }
 
   const mutualMatches = await db.query.matches.findMany({
     where: and(

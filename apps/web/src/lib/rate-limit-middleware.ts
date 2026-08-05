@@ -7,7 +7,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { checkRateLimit, getRateLimitStatus, RATE_LIMITS } from './rate-limiter'
 import { getLimiter, upstashAvailable } from './rate-limiter-upstash'
 
-export type RateLimitKey = 'MESSAGES' | 'MATCHES' | 'PHOTO_UPLOAD' | 'ORDERS_CREATE' | 'ADMIN_ACTIONS'
+export type RateLimitKey = 'MESSAGES' | 'MATCHES' | 'FEED' | 'FEED_ACTION' | 'MATCHES_READ' | 'PHOTO_UPLOAD' | 'ORDERS_CREATE' | 'ADMIN_ACTIONS'
   | 'PHOTO_DELETE'
   | 'CHECKOUT'
   | 'COUPLE_PROFILE_GENERATION'

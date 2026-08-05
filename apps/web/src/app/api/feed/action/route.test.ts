@@ -9,6 +9,7 @@ const controls = vi.hoisted(() => ({
   authUserId: 'clerk_1' as string | null,
   blocked: false,
   failForwardUpdate: false,
+  rateLimitAllowed: true,
 }))
 
 const notifyUserMock = vi.hoisted(() => vi.fn(async () => undefined))
@@ -117,8 +118,10 @@ vi.mock('@/lib/db-observability', () => ({
   withDbRetry: vi.fn(async (_operation: string, fn: () => Promise<unknown>) => fn()),
 }))
 
+const applyRateLimitMock = vi.hoisted(() => vi.fn(async () => ({ allowed: true })))
+
 vi.mock('@/lib/rate-limit-middleware', () => ({
-  applyRateLimit: vi.fn(async () => ({ allowed: true })),
+  applyRateLimit: applyRateLimitMock,
 }))
 
 vi.mock('@/lib/user-blocks', () => ({
@@ -146,9 +149,36 @@ describe('POST /api/feed/action', () => {
     controls.authUserId = 'clerk_1'
     controls.blocked = false
     controls.failForwardUpdate = false
+    controls.rateLimitAllowed = true
     notifyUserMock.mockClear()
+    applyRateLimitMock.mockReset()
+    applyRateLimitMock.mockImplementation(async () => {
+      if (controls.rateLimitAllowed) {
+        return { allowed: true, remaining: 99, resetTime: Date.now() + 3600_000 }
+      }
+
+      return {
+        allowed: false,
+        remaining: 0,
+        resetTime: Date.now() + 60_000,
+        response: new Response(JSON.stringify({ error: 'Rate limit exceeded' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      }
+    })
     mockState.users = [{ id: 1 }, { id: 2 }]
     mockState.matches = []
+  })
+
+  it('uses FEED_ACTION key and returns 429 when exceeded', async () => {
+    controls.rateLimitAllowed = false
+
+    const response = await callPost({ targetUserId: 2, action: 'like' })
+
+    expect(applyRateLimitMock).toHaveBeenCalledWith(1, 'FEED_ACTION')
+    expect(response.status).toBe(429)
+    await expect(response.json()).resolves.toMatchObject({ error: 'Rate limit exceeded' })
   })
 
   it('returns 400 for self-like', async () => {

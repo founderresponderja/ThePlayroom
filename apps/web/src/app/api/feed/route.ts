@@ -4,6 +4,7 @@ import { getValidClerkSession } from '@/lib/auth'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import { sanitizeFeedCandidate, extractCoordinates } from '@/lib/feed-privacy'
 import { getBlockedUserIdsBidirectional } from '@/lib/user-blocks'
+import { applyRateLimit } from '@/lib/rate-limit-middleware'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,6 +15,11 @@ export async function GET(req: NextRequest) {
   const currentUser = await getCurrentUserByClerkId(userId)
   if (!currentUser) return NextResponse.json({ error: 'User not found' }, { status: 404 })
   if (!currentUser.onboardingComplete) return NextResponse.json({ error: 'Onboarding required' }, { status: 403 })
+
+  const rateLimit = await applyRateLimit(currentUser.id, 'FEED')
+  if (!rateLimit.allowed) {
+    return rateLimit.response ?? NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 })
+  }
 
   // Get current user's quiz tags for VIP matching
   const currentUserQuiz = await db.query.quizResults.findFirst({
