@@ -1,6 +1,11 @@
 {
   "root": true,
   "extends": ["next/core-web-vitals"],
+  "ignorePatterns": [
+    "vitest.config.ts",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
+  ],
   "parserOptions": {
     "project": ["./tsconfig.json"]
   }
