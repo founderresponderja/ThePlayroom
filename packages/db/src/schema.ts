@@ -1,5 +1,6 @@
 import {
   boolean,
+  index,
   integer,
   jsonb,
   pgEnum,
@@ -191,6 +192,17 @@ export const threads = pgTable('threads', {
   participantBId: integer('participant_b_id').notNull().references(() => users.id),
   createdAt: timestamp('created_at', { mode: 'string' }).notNull().defaultNow()
 });
+
+export const userBlocks = pgTable('user_blocks', {
+  blockerId: integer('blocker_id').notNull().references(() => users.id),
+  blockedId: integer('blocked_id').notNull().references(() => users.id),
+  reason: text('reason'),
+  createdAt: timestamp('created_at', { mode: 'string' }).notNull().defaultNow(),
+}, (table) => ({
+  pk: primaryKey({ columns: [table.blockerId, table.blockedId] }),
+  blockerIdx: index('user_blocks_blocker_idx').on(table.blockerId),
+  blockedIdx: index('user_blocks_blocked_idx').on(table.blockedId),
+}));
 
 export const messages = pgTable('messages', {
   id: serial('id').primaryKey(),

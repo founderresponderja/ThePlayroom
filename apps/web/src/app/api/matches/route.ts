@@ -3,6 +3,7 @@ import { db, users, matches, photos, moderationStatusEnum, eq, and, or } from '@
 import { getValidClerkSession } from '@/lib/auth'
 import { sql } from 'drizzle-orm'
 import { ensureCurrentUserByClerkId } from '@/lib/current-user'
+import { getBlockedUserIdsBidirectional } from '@/lib/user-blocks'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,8 +24,14 @@ export async function GET(req: NextRequest) {
     ),
   })
 
+  const blockedIds = new Set(await getBlockedUserIdsBidirectional(currentUser.id))
+  const visibleMatches = mutualMatches.filter((match) => {
+    const otherUserId = match.userAId === currentUser.id ? match.userBId : match.userAId
+    return !blockedIds.has(otherUserId)
+  })
+
   const matchDetails = await Promise.all(
-    mutualMatches.map(async match => {
+    visibleMatches.map(async match => {
       const otherUserId = match.userAId === currentUser.id ? match.userBId : match.userAId
 
       const otherUserResult = await (db as any).execute(sql`

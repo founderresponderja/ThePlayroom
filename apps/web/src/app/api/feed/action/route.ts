@@ -5,6 +5,7 @@ import { notifyUser } from '@/lib/notifications'
 import { ensureCurrentUserByClerkId } from '@/lib/current-user'
 import { withDbRetry } from '@/lib/db-observability'
 import { applyRateLimit } from '@/lib/rate-limit-middleware'
+import { areUsersBlockedEitherDirection } from '@/lib/user-blocks'
 
 export async function POST(req: Request) {
   const { userId } = await auth()
@@ -26,6 +27,10 @@ export async function POST(req: Request) {
 
   if (!targetUserId || !['like', 'pass'].includes(action)) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+  }
+
+  if (await areUsersBlockedEitherDirection(currentUser.id, targetUserId)) {
+    return NextResponse.json({ error: 'Interaction unavailable' }, { status: 403 })
   }
 
   await withDbRetry('feedAction.insertMatch', () =>

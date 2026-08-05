@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { getValidClerkSession } from '@/lib/auth'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import { applyRateLimit } from '@/lib/rate-limit-middleware'
+import { areUsersBlockedEitherDirection } from '@/lib/user-blocks'
 
 const sendMessageSchema = z.object({
   threadId: z.number().int().positive(),
@@ -39,6 +40,11 @@ export async function GET(req: NextRequest) {
     thread.participantAId === currentUser.id || thread.participantBId === currentUser.id
   if (!isParticipant) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
+  const otherUserId = thread.participantAId === currentUser.id ? thread.participantBId : thread.participantAId
+  if (await areUsersBlockedEitherDirection(currentUser.id, otherUserId)) {
+    return NextResponse.json({ error: 'Conversation unavailable' }, { status: 403 })
   }
 
   const threadMessages = await db.query.messages.findMany({
@@ -82,6 +88,11 @@ export async function POST(req: NextRequest) {
     thread.participantAId === currentUser.id || thread.participantBId === currentUser.id
   if (!isParticipant) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
+  const otherUserId = thread.participantAId === currentUser.id ? thread.participantBId : thread.participantAId
+  if (await areUsersBlockedEitherDirection(currentUser.id, otherUserId)) {
+    return NextResponse.json({ error: 'Conversation unavailable' }, { status: 403 })
   }
 
   const result = await db

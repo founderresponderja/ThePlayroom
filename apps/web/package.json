@@ -6,7 +6,7 @@
     "build": "next build",
     "dev": "next dev --port 3000",
     "start": "next start",
-    "test": "vitest run src/lib/csam.test.ts src/lib/safesearch.test.ts",
+    "test": "vitest run --config vitest.config.ts",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
   },

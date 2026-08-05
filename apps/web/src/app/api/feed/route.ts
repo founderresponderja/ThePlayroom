@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db, users, profiles, photos, matches, quizResults, moderationStatusEnum, eq, and, ne, notInArray, isNotNull, sql, gte, desc } from '@playroom/db'
 import { getValidClerkSession } from '@/lib/auth'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
+import { sanitizeFeedCandidate, extractCoordinates } from '@/lib/feed-privacy'
+import { getBlockedUserIdsBidirectional } from '@/lib/user-blocks'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,10 +42,19 @@ export async function GET(req: NextRequest) {
   }
 
   const seenMatches = await db.query.matches.findMany({
-    where: eq(matches.userAId, currentUser.id),
+    where: and(
+      eq(matches.userAId, currentUser.id),
+      ne(matches.status, 'blocked'),
+    ),
   })
+  const blockedIds = await getBlockedUserIdsBidirectional(currentUser.id)
   const seenIds = seenMatches.map(m => m.userBId)
-  const excludeIds = [currentUser.id, ...seenIds]
+  const excludeIds = [currentUser.id, ...seenIds, ...blockedIds]
+
+  const currentUserProfile = await db.query.profiles.findFirst({
+    where: eq(profiles.userId, currentUser.id),
+  })
+  const currentUserCoordinates = extractCoordinates(currentUserProfile?.approxLocation as Record<string, unknown> | null | undefined)
 
   const candidates = await db
     .select({
@@ -55,7 +66,6 @@ export async function GET(req: NextRequest) {
       bio: profiles.bio,
       interests: profiles.interests,
       preferences: profiles.preferences,
-      // Schema stores location as jsonb object, not separate lat/lng columns
       approxLocation: profiles.approxLocation,
     })
     .from(users)
@@ -91,7 +101,7 @@ export async function GET(req: NextRequest) {
         ),
       })
       return {
-        ...candidate,
+        ...sanitizeFeedCandidate(candidate, currentUserCoordinates),
         primaryPhoto: primaryPhoto?.url ?? null,
         photoCount: allPublicPhotos.length,
         photos: allPublicPhotos.map(p => p.url),

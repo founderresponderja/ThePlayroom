@@ -4,6 +4,7 @@ import { db, quizResults, eq, desc } from '@playroom/db'
 import { calculateCompatibility } from '@/lib/matching'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import { sql } from 'drizzle-orm'
+import { areUsersBlockedEitherDirection } from '@/lib/user-blocks'
 
 export async function GET(
   _req: Request,
@@ -26,6 +27,10 @@ export async function GET(
   `)
   const otherUser = otherUserResult?.[0] as { id: number } | undefined
   if (!otherUser) return NextResponse.json({ error: 'User not found' }, { status: 404 })
+
+  if (await areUsersBlockedEitherDirection(currentUser.id, otherUser.id)) {
+    return NextResponse.json({ error: 'Compatibility unavailable' }, { status: 403 })
+  }
 
   const currentQuiz = await db.query.quizResults.findFirst({
     where: eq(quizResults.userId, currentUser.id),
