@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { scanImageForCSAM } from './csam'
+import { scanImageForCSAM, isPublicPhotoCsamClean } from './csam'
 
 describe('scanImageForCSAM', () => {
   afterEach(() => {
@@ -58,15 +58,36 @@ describe('scanImageForCSAM', () => {
       expect(result.reason).toContain('Placeholder')
     })
 
+    it('PlaceholderProvider never reports scanned=true (never marks clean by scanner)', async () => {
+      vi.stubEnv('CSAM_PROVIDER', 'none')
+
+      const result = await scanImageForCSAM(new ArrayBuffer(1024), 'test.jpg')
+
+      expect(result.safe).toBe(true)
+      expect(result.scanned).toBe(false)
+      expect(result.reason).toContain('Placeholder')
+    })
+
+    it('HashMatchProvider stub uses configured provider contract without external call', async () => {
+      vi.stubEnv('CSAM_PROVIDER', 'photodna')
+
+      const result = await scanImageForCSAM(new ArrayBuffer(1024), 'test.jpg')
+
+      expect(result.safe).toBe(true)
+      expect(result.scanned).toBe(false)
+      expect(result.reason).toContain('photodna provider stub')
+    })
+
     it('should handle scanner errors gracefully (fail-safe)', async () => {
-      // This would test real scanner error handling
-      // For now, the placeholder doesn't throw, but real implementations should
-      const imageBuffer = new ArrayBuffer(0)
+      vi.stubEnv('CSAM_PROVIDER', 'thorn')
+      vi.stubEnv('CSAM_PROVIDER_STUB_THROW', '1')
+
+      const imageBuffer = new ArrayBuffer(1024)
       const result = await scanImageForCSAM(imageBuffer, 'test.jpg')
 
-      // Placeholder succeeds, but real scanner might fail
-      expect(result).toHaveProperty('safe')
-      expect(result).toHaveProperty('scanned')
+      expect(result.safe).toBe(false)
+      expect(result.scanned).toBe(false)
+      expect(result.reason).toContain('blocked')
     })
   })
 
@@ -90,6 +111,19 @@ describe('scanImageForCSAM', () => {
       // Can be safe but unscanned (placeholder case)
       expect(result.safe).toBe(true)
       expect(result.scanned).toBe(false)
+    })
+
+    it('photo without clean status is never publicly visible', () => {
+      expect(isPublicPhotoCsamClean('clean')).toBe(true)
+      expect(isPublicPhotoCsamClean('pending')).toBe(false)
+      expect(isPublicPhotoCsamClean('flagged')).toBe(false)
+      expect(isPublicPhotoCsamClean('error')).toBe(false)
+      expect(isPublicPhotoCsamClean('unscanned')).toBe(false)
+      expect(isPublicPhotoCsamClean(undefined)).toBe(false)
+    })
+
+    it('scanner error status is blocked from public visibility', () => {
+      expect(isPublicPhotoCsamClean('error')).toBe(false)
     })
   })
 })

@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { db, photos, profiles, quizResults, eq } from '@playroom/db'
+import { db, photos, profiles, quizResults, eq, and } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ProfileView from './ProfileView'
 
@@ -13,7 +13,10 @@ export default async function ProfilePage({ params }: { params: { locale: string
   if (!user.onboardingComplete) redirect(`/${params.locale}/onboarding`)
 
   const userPhotos = await db.query.photos.findMany({
-    where: eq(photos.userId, user.id),
+    where: and(
+      eq(photos.userId, user.id),
+      eq(photos.csamScanStatus, 'clean'),
+    ),
     orderBy: (p, { desc }) => [desc(p.createdAt)],
   })
 

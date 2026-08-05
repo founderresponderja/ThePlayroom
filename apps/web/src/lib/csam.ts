@@ -7,6 +7,62 @@ export type ScanResult = {
   hash?: string
 }
 
+type CsamProviderKey = 'photodna' | 'thorn' | 'none'
+
+export interface CsamProvider {
+  scan(imageBuffer: ArrayBuffer, filename: string): Promise<ScanResult>
+}
+
+class PlaceholderProvider implements CsamProvider {
+  async scan(_imageBuffer: ArrayBuffer, _filename: string): Promise<ScanResult> {
+    return {
+      safe: true,
+      scanned: false,
+      reason: 'Placeholder scanner (no real CSAM detection active).',
+    }
+  }
+}
+
+class HashMatchProvider implements CsamProvider {
+  constructor(private readonly provider: Exclude<CsamProviderKey, 'none'>) {}
+
+  async scan(imageBuffer: ArrayBuffer, filename: string): Promise<ScanResult> {
+    void imageBuffer
+    void filename
+
+    // Stub-only provider contract; real network integrations are intentionally deferred.
+    if (process.env.CSAM_PROVIDER_STUB_THROW === '1') {
+      throw new Error(`[CSAM] ${this.provider} provider stub forced error`)
+    }
+
+    return {
+      safe: true,
+      scanned: false,
+      reason: `${this.provider} provider stub (implementation pending provider contract).`,
+    }
+  }
+}
+
+function getConfiguredProvider(): CsamProviderKey {
+  const configured = (process.env.CSAM_PROVIDER ?? 'none').trim().toLowerCase()
+  if (configured === 'photodna' || configured === 'thorn' || configured === 'none') {
+    return configured
+  }
+  return 'none'
+}
+
+function createProvider(): CsamProvider {
+  const provider = getConfiguredProvider()
+  if (provider === 'photodna' || provider === 'thorn') {
+    return new HashMatchProvider(provider)
+  }
+  return new PlaceholderProvider()
+}
+
+export function isPublicPhotoCsamClean(status: string | null | undefined): boolean {
+  return status === 'clean'
+}
+
 // Placeholder CSAM scanner.
 // Replace this with real PhotoDNA / NCMEC / Thorn API integration before public launch.
 // CRITICAL: Fail-closed in production if no scanner configured.
@@ -14,9 +70,6 @@ export async function scanImageForCSAM(
   imageBuffer: ArrayBuffer,
   filename: string,
 ): Promise<ScanResult> {
-  void imageBuffer
-  void filename
-
   const apiKey = process.env.CSAM_SCANNER_API_KEY
   const isProduction = process.env.NODE_ENV === 'production'
 
@@ -48,25 +101,8 @@ export async function scanImageForCSAM(
   }
 
   try {
-    // TODO: Replace with real API call.
-    // Example PhotoDNA integration:
-    // const response = await fetch('https://api.microsoftmoderator.com/photodna/v1.0/Match', {
-    //   method: 'POST',
-    //   headers: {
-    //     'Ocp-Apim-Subscription-Key': apiKey,
-    //     'Content-Type': 'image/jpeg',
-    //   },
-    //   body: imageBuffer,
-    // })
-    // const result = await response.json()
-    // return { safe: !result.IsMatch, scanned: true, hash: result.TrackingId }
-
-    // For now (placeholder): allow but mark as unscanned, never true.
-    return {
-      safe: true,
-      scanned: false,
-      reason: 'Placeholder scanner (no real CSAM detection active).',
-    }
+    const provider = createProvider()
+    return await provider.scan(imageBuffer, filename)
   } catch (error) {
     // Fail safe: block on scanner errors, never allow.
     console.error('[CSAM] Scanner error, blocking upload:', error)

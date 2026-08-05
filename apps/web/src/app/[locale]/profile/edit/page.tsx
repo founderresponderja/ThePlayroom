@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { db, photos, profiles, eq } from '@playroom/db'
+import { db, photos, profiles, eq, and } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ProfileEditor from './ProfileEditor'
 
@@ -12,7 +12,10 @@ export default async function ProfileEditPage({ params }: { params: { locale: st
   if (!user) redirect(`/${params.locale}/sign-in`)
 
   const userPhotos = await db.query.photos.findMany({
-    where: eq(photos.userId, user.id),
+    where: and(
+      eq(photos.userId, user.id),
+      eq(photos.csamScanStatus, 'clean'),
+    ),
     orderBy: (p, { desc }) => [desc(p.createdAt)],
   })
 

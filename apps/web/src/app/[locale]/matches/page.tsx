@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { db, eq, photos, profiles, clubs, shops } from '@playroom/db'
+import { db, eq, photos, profiles, clubs, shops, and } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ProfileCompletionModal from './ProfileCompletionModal'
 import MatchesList from './MatchesList'
@@ -13,7 +13,10 @@ export default async function MatchesPage({ params }: { params: { locale: string
   if (!user?.onboardingComplete) redirect(`/${params.locale}/onboarding`)
 
   const userPhotos = await db.query.photos.findMany({
-    where: eq(photos.userId, user.id),
+    where: and(
+      eq(photos.userId, user.id),
+      eq(photos.csamScanStatus, 'clean'),
+    ),
     orderBy: (p, { desc }) => [desc(p.createdAt)],
   })
 

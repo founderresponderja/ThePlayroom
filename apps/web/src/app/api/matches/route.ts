@@ -50,6 +50,7 @@ export async function GET(req: NextRequest) {
           eq(photos.isPrimary, true),
           eq(photos.isPrivate, false),
           eq(photos.moderationStatus, moderationStatusEnum.enumValues[1]),
+          eq(photos.csamScanStatus, 'clean'),
         ),
       })
 
