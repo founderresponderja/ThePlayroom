@@ -18,12 +18,31 @@ export default function MatchesList({ locale }: { locale: string }) {
   const router = useRouter()
   const [matches, setMatches] = useState<MatchDetail[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const loadMatches = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const response = await fetch('/api/matches')
+      if (!response.ok) {
+        throw new Error('matches_request_failed')
+      }
+      const data = (await response.json()) as MatchDetail[]
+      setMatches(data)
+    } catch (caughtError) {
+      setMatches([])
+      if (caughtError instanceof TypeError) {
+        setError('Falha de rede ao carregar os matches. Verifica a ligacao e tenta novamente.')
+      } else {
+        setError('Nao foi possivel carregar os matches neste momento. Tenta novamente.')
+      }
+    }
+    setLoading(false)
+  }
 
   useEffect(() => {
-    fetch('/api/matches')
-      .then(r => r.json())
-      .then((data: MatchDetail[]) => { setMatches(data); setLoading(false) })
-      .catch(() => setLoading(false))
+    void loadMatches()
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -40,7 +59,21 @@ export default function MatchesList({ locale }: { locale: string }) {
 
         {loading && <p style={{ color: 'var(--text-muted)' }}>A carregar...</p>}
 
-        {!loading && matches.length === 0 && (
+        {!loading && error && (
+          <div style={{ textAlign: 'center', padding: '2rem 0' }}>
+            <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>⚠️</div>
+            <p style={{ color: 'var(--text-muted)' }}>{error}</p>
+            <button
+              onClick={() => void loadMatches()}
+              className="btn-primary"
+              style={{ marginTop: '1rem', padding: '0.75rem 1.25rem' }}
+            >
+              Tentar novamente
+            </button>
+          </div>
+        )}
+
+        {!loading && !error && matches.length === 0 && (
           <div style={{ textAlign: 'center', padding: '3rem 0' }}>
             <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🍍</div>
             <p style={{ color: 'var(--text-muted)' }}>Ainda não tens matches.</p>

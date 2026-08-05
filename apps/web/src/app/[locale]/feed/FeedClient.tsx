@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
+import { buildActionFailureState, buildActionSuccessState, buildFeedLoadState, type FeedLoadErrorKind } from '@/lib/feed-client-state'
 
 type Candidate = {
   id: number          // users.id is serial (integer), not string
@@ -38,11 +39,17 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
   const [mutualMatch, setMutualMatch]     = useState<Candidate | null>(null)
   const [photoIndex, setPhotoIndex]       = useState(0)
   const [limitReached, setLimitReached]   = useState(false)
+  const [feedError, setFeedError]         = useState<string | null>(null)
+  const [feedErrorKind, setFeedErrorKind] = useState<FeedLoadErrorKind | null>(null)
+  const [actionError, setActionError]     = useState<string | null>(null)
+  const [retryAction, setRetryAction]     = useState<'like' | 'pass' | null>(null)
 
   useEffect(() => { void loadFeed() }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const loadFeed = async () => {
     setLoading(true)
+    setFeedError(null)
+    setFeedErrorKind(null)
     try {
       const res = await fetch('/api/feed')
       if (res.status === 429) {
@@ -50,9 +57,18 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
         setLoading(false)
         return
       }
+      if (!res.ok) {
+        throw new Error('feed_request_failed')
+      }
       const data = (await res.json()) as Candidate[]
-      setCandidates(data)
-    } catch { /* ignore */ }
+      const next = buildFeedLoadState(data, null)
+      setCandidates(next.candidates)
+    } catch (error) {
+      const next = buildFeedLoadState<Candidate>([], error)
+      setCandidates(next.candidates)
+      setFeedError(next.errorMessage)
+      setFeedErrorKind(next.errorKind)
+    }
     setLoading(false)
   }
 
@@ -60,6 +76,8 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
     const candidate = candidates[currentIndex]
     if (!candidate || actionLoading) return
     setActionLoading(true)
+    setActionError(null)
+    setRetryAction(null)
     try {
       const res = await fetch('/api/feed/action', {
         method: 'POST',
@@ -67,11 +85,21 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
         // candidate.id is number — action route expects number
         body: JSON.stringify({ targetUserId: candidate.id, action }),
       })
-      const data = (await res.json()) as { isMutualMatch: boolean }
+      const data = (await res.json()) as { isMutualMatch?: boolean; alreadyActioned?: boolean; error?: string }
+      if (!res.ok) {
+        throw new Error(data.error ?? 'feed_action_failed')
+      }
       if (data.isMutualMatch) setMutualMatch(candidate)
-    } catch { /* ignore */ }
-    setPhotoIndex(0)
-    setCurrentIndex(i => i + 1)
+      const next = buildActionSuccessState(currentIndex)
+      setPhotoIndex(0)
+      setCurrentIndex(next.nextIndex)
+      setActionError(next.errorMessage)
+      setRetryAction(next.retryAction)
+    } catch (error) {
+      const next = buildActionFailureState(currentIndex, action, error)
+      setActionError(next.errorMessage)
+      setRetryAction(next.retryAction)
+    }
     setActionLoading(false)
   }
 
@@ -126,6 +154,18 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <p style={{ color: 'var(--text-muted)' }}>A carregar perfis... 🍍</p>
+      </div>
+    )
+  }
+
+  // ── Error state ───────────────────────────────────────────────────────────
+  if (feedError) {
+    return (
+      <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>
+        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>{feedErrorKind === 'network' ? '📡' : '⚠️'}</div>
+        <h2 style={{ color: 'var(--text)', marginBottom: '0.5rem' }}>Nao foi possivel carregar o feed</h2>
+        <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>{feedError}</p>
+        <button onClick={() => void loadFeed()} className="btn-primary" style={{ padding: '0.875rem 1.5rem' }}>Tentar novamente</button>
       </div>
     )
   }
@@ -221,6 +261,22 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
         </div>
 
         <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{currentIndex + 1} / {candidates.length}</p>
+
+        {actionError && (
+          <div style={{ width: '100%', maxWidth: '400px', background: 'rgba(255, 165, 0, 0.08)', border: '1px solid rgba(255, 165, 0, 0.35)', borderRadius: '0.75rem', padding: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+            <p style={{ color: 'var(--text)', fontSize: '0.85rem', margin: 0 }}>{actionError}</p>
+            {retryAction && (
+              <button
+                onClick={() => void handleAction(retryAction)}
+                disabled={actionLoading}
+                className="btn-outline"
+                style={{ padding: '0.5rem 0.75rem', whiteSpace: 'nowrap' }}
+              >
+                Tentar novamente
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Action buttons */}
         <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>

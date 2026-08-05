@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
-import { db, matches, eq, and } from '@playroom/db'
+import { db, matches, users, eq, and } from '@playroom/db'
 import { notifyUser } from '@/lib/notifications'
 import { ensureCurrentUserByClerkId } from '@/lib/current-user'
 import { withDbRetry } from '@/lib/db-observability'
@@ -25,63 +25,86 @@ export async function POST(req: Request) {
     action: 'like' | 'pass'
   }
 
-  if (!targetUserId || !['like', 'pass'].includes(action)) {
+  if (!Number.isInteger(targetUserId) || !['like', 'pass'].includes(action)) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+  }
+
+  if (targetUserId === currentUser.id) {
+    return NextResponse.json({ error: 'Cannot interact with yourself' }, { status: 400 })
+  }
+
+  const targetUser = await withDbRetry('feedAction.findTargetUser', () =>
+    db.query.users.findFirst({
+      where: eq(users.id, targetUserId),
+      columns: { id: true },
+    })
+  )
+
+  if (!targetUser) {
+    return NextResponse.json({ error: 'Target user not found' }, { status: 404 })
   }
 
   if (await areUsersBlockedEitherDirection(currentUser.id, targetUserId)) {
     return NextResponse.json({ error: 'Interaction unavailable' }, { status: 403 })
   }
 
-  await withDbRetry('feedAction.insertMatch', () =>
-    db
-      .insert(matches)
-      .values({
+  const result = await withDbRetry('feedAction.transaction', () =>
+    db.transaction(async (tx) => {
+      const existingAction = await tx.query.matches.findFirst({
+        where: and(eq(matches.userAId, currentUser.id), eq(matches.userBId, targetUserId)),
+      })
+
+      if (existingAction) {
+        return {
+          isMutualMatch: existingAction.status === 'matched',
+          alreadyActioned: true,
+        }
+      }
+
+      await tx.insert(matches).values({
         userAId: currentUser.id,
         userBId: targetUserId,
         algo: 'random',
         status: action === 'like' ? 'pending' : 'rejected',
       })
-      .onConflictDoNothing()
-  )
 
-  let isMutualMatch = false
+      if (action !== 'like') {
+        return { isMutualMatch: false, alreadyActioned: false }
+      }
 
-  if (action === 'like') {
-    const theyLikedUs = await withDbRetry('feedAction.findReciprocalLike', () =>
-      db.query.matches.findFirst({
+      const theyLikedUs = await tx.query.matches.findFirst({
         where: and(
           eq(matches.userAId, targetUserId),
           eq(matches.userBId, currentUser.id),
           eq(matches.status, 'pending'),
         ),
       })
-    )
 
-    if (theyLikedUs) {
-      await withDbRetry('feedAction.markMatchedForward', () =>
-        db
-          .update(matches)
-          .set({ status: 'matched' })
-          .where(and(eq(matches.userAId, currentUser.id), eq(matches.userBId, targetUserId)))
-      )
+      if (!theyLikedUs) {
+        return { isMutualMatch: false, alreadyActioned: false }
+      }
 
-      await withDbRetry('feedAction.markMatchedReverse', () =>
-        db
-          .update(matches)
-          .set({ status: 'matched' })
-          .where(and(eq(matches.userAId, targetUserId), eq(matches.userBId, currentUser.id)))
-      )
+      await tx
+        .update(matches)
+        .set({ status: 'matched' })
+        .where(and(eq(matches.userAId, currentUser.id), eq(matches.userBId, targetUserId)))
 
-      isMutualMatch = true
+      await tx
+        .update(matches)
+        .set({ status: 'matched' })
+        .where(and(eq(matches.userAId, targetUserId), eq(matches.userBId, currentUser.id)))
 
-      await notifyUser(Number(targetUserId), {
-        title: '🍍 Novo match!',
-        body: `Tens um novo match no The Playroom`,
-        url: '/pt/matches',
-      })
-    }
+      return { isMutualMatch: true, alreadyActioned: false }
+    })
+  )
+
+  if (result.isMutualMatch) {
+    await notifyUser(Number(targetUserId), {
+      title: '🍍 Novo match!',
+      body: 'Tens um novo match no The Playroom',
+      url: '/pt/matches',
+    })
   }
 
-  return NextResponse.json({ success: true, isMutualMatch })
+  return NextResponse.json({ success: true, ...result })
 }
