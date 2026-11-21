@@ -123,15 +123,15 @@ export default async function DashboardPage({
       >
         <div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '0.25rem' }}>Tipo de conta</p>
-          <p style={{ color: 'var(--text)', fontWeight: 600 }}>{accountTypeLabel}</p>
+          <p style={{ color: 'var(--text)', fontWeight: 400 }}>{accountTypeLabel}</p>
         </div>
         <div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '0.25rem' }}>Verificação</p>
-          <p style={{ color: 'var(--text)', fontWeight: 600 }}>{verificationLabel}</p>
+          <p style={{ color: 'var(--text)', fontWeight: 400 }}>{verificationLabel}</p>
         </div>
         <div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '0.25rem' }}>Subscrição</p>
-          <p style={{ color: 'var(--text)', fontWeight: 600 }}>{subscriptionTierLabel}</p>
+          <p style={{ color: 'var(--text)', fontWeight: 400 }}>{subscriptionTierLabel}</p>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ export default async function DashboardPage({
             padding: '1rem',
           }}
         >
-          <p style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.35rem' }}>🔒 Compatibilidade privada do casal</p>
+          <p style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.35rem' }}>🔒 Compatibilidade privada do casal</p>
           <p style={{ color: 'var(--text-muted)', marginBottom: '0.35rem' }}>Pontuação interna: <strong style={{ color: 'var(--text)' }}>{couplePrivateCompatibility.score ?? 0}%</strong></p>
           <p style={{ color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
             Membro 1: {couplePrivateCompatibility.memberArchetypes?.member1 ?? 'N/A'} · Membro 2: {couplePrivateCompatibility.memberArchetypes?.member2 ?? 'N/A'}

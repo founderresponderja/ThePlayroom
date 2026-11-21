@@ -23,7 +23,7 @@ export default async function AdminSystemPage({ params }: { params: { locale: st
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', padding: '1.5rem' }}>
-      <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem' }}>⚙️ Sistema</h1>
+      <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400, marginBottom: '1rem' }}>⚙️ Sistema</h1>
       <SystemHealth metrics={{
         totalUsers: Number(totalUsers?.[0]?.count ?? 0),
         totalMatches: Number(totalMatches?.[0]?.count ?? 0),

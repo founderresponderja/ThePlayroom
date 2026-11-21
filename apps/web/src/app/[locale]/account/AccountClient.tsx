@@ -61,12 +61,12 @@ export default function AccountClient({ user, subscription, locale }: Props) {
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>⚙️ Conta</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>⚙️ Conta</h1>
         </div>
 
         {/* Profile summary */}
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.25rem', marginBottom: '1rem' }}>
-          <p style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.25rem' }}>{user.displayName ?? 'Sem nome'}</p>
+          <p style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.25rem' }}>{user.displayName ?? 'Sem nome'}</p>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{user.accountType ? ACCOUNT_TYPE_LABELS[user.accountType] : '—'}</p>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '0.25rem' }}>{VERIFICATION_LABELS[user.verificationLevel]}</p>
         </div>
@@ -76,14 +76,14 @@ export default function AccountClient({ user, subscription, locale }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
             <h2 style={{ color: 'var(--text)', fontSize: '1rem' }}>Subscrição</h2>
             {user.isVip && (
-              <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>VIP</span>
+              <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px', fontWeight: 400 }}>VIP</span>
             )}
           </div>
 
           {subscription && user.isVip ? (
             <>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                Estado: <span style={{ color: '#4ade80' }}>{subscription.status}</span>
+                Estado: <span style={{ color: '#5FCB8A' }}>{subscription.status}</span>
               </p>
               {subscription.currentPeriodEnd && (
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '0.25rem' }}>

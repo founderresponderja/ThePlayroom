@@ -93,11 +93,11 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
   header: { padding: spacing.md },
-  headerTitle: { color: colors.text, fontSize: 18, fontWeight: '700' },
+  headerTitle: { color: colors.text, fontSize: 18, fontWeight: 400 },
   empty: { color: colors.textMuted, fontSize: 16, textAlign: 'center', marginBottom: spacing.xs },
   matchCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.md },
   avatar: { width: 52, height: 52, borderRadius: 26, marginRight: spacing.md },
   avatarPlaceholder: { backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' },
-  matchName: { color: colors.text, fontWeight: '600', fontSize: 15 },
+  matchName: { color: colors.text, fontWeight: 400, fontSize: 15 },
   matchSub: { color: colors.textMuted, fontSize: 13, marginTop: 2 },
 })

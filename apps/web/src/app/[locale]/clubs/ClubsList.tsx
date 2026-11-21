@@ -23,7 +23,7 @@ export default function ClubsList({ clubs, locale }: { clubs: Club[]; locale: st
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>🏛️ Swing Clubs</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>🏛️ Swing Clubs</h1>
         </div>
 
         {clubs.length === 0 && (
@@ -45,9 +45,9 @@ export default function ClubsList({ clubs, locale }: { clubs: Club[]; locale: st
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-                <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 600 }}>{club.name}</h2>
+                <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400 }}>{club.name}</h2>
                 {club.verified && (
-                  <span style={{ background: 'var(--surface-2)', color: '#4ade80', fontSize: '0.7rem', padding: '2px 8px', borderRadius: '999px' }}>✅ Verificado</span>
+                  <span style={{ background: 'var(--surface-2)', color: '#5FCB8A', fontSize: '0.7rem', padding: '2px 8px', borderRadius: '999px' }}>✅ Verificado</span>
                 )}
               </div>
               {club.description && (

@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'center', padding: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.surface },
   back: { color: colors.textMuted, fontSize: 22, paddingRight: spacing.md },
-  headerTitle: { color: colors.text, fontWeight: '600', fontSize: 15 },
+  headerTitle: { color: colors.text, fontWeight: 400, fontSize: 15 },
   headerSub: { color: colors.textMuted, fontSize: 12 },
   bubble: { padding: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.lg },
   bubbleSent: { backgroundColor: colors.primary, borderBottomRightRadius: 4 },

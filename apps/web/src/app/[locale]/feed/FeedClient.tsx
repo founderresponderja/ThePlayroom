@@ -110,7 +110,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>
         <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🍍</div>
-        <h1 style={{ color: 'var(--primary)', fontSize: '2rem', marginBottom: '0.5rem' }}>É um match!</h1>
+        <h1 style={{ color: 'var(--accent)', fontSize: '2rem', marginBottom: '0.5rem' }}>É um match!</h1>
         <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Tu e {mutualMatch.displayName} gostaram um do outro.</p>
         {mutualMatch.primaryPhoto && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -192,7 +192,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 1.5rem', borderBottom: '1px solid var(--border)' }}>
         <button onClick={() => router.push(`/${locale}/dashboard`)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}>←</button>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ color: 'var(--text)', fontWeight: 700 }}>🍍 Feed</span>
+          <span style={{ color: 'var(--text)', fontWeight: 400 }}>🍍 Feed</span>
           {isVip && <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px' }}>VIP</span>}
         </div>
         <button onClick={() => router.push(`/${locale}/matches`)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}>💬</button>
@@ -226,10 +226,10 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
             </>
           )}
 
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', background: 'linear-gradient(to top, rgba(11,7,8,0.97), transparent)' }} />
+          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', background: 'linear-gradient(to top, rgba(15,10,12,0.97), transparent)' }} />
           <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
-              <h2 style={{ color: 'white', fontSize: '1.4rem', fontWeight: 700 }}>{currentCandidate.displayName ?? 'Anónimo'}</h2>
+              <h2 style={{ color: 'white', fontSize: '1.4rem', fontWeight: 400 }}>{currentCandidate.displayName ?? 'Anónimo'}</h2>
               {currentCandidate.verificationLevel && currentCandidate.verificationLevel !== 'none' && <span>✅</span>}
               {currentCandidate.isVip && <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.6rem', padding: '2px 6px', borderRadius: '999px' }}>VIP</span>}
               {isVip && currentCandidate.compatibilityScore !== null && currentCandidate.compatibilityScore > 0 && (
@@ -239,7 +239,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
                   fontSize: '0.65rem',
                   padding: '2px 8px',
                   borderRadius: '999px',
-                  fontWeight: 600,
+                  fontWeight: 400,
                 }}>
                   🍍 {currentCandidate.compatibilityScore}% compatível
                 </span>

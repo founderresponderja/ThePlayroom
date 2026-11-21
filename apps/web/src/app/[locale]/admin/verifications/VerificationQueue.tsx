@@ -49,7 +49,7 @@ export default function VerificationQueue({
 
   return (
     <div style={{ padding: '1.5rem' }}>
-      <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+      <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400, marginBottom: '1.5rem' }}>
         ✅ Fila de verificações ({items.length})
       </h1>
 
@@ -68,7 +68,7 @@ export default function VerificationQueue({
           <div key={v.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
               <div>
-                <p style={{ color: 'var(--text)', fontWeight: 600 }}>{v.user.displayName ?? 'Sem nome'}</p>
+                <p style={{ color: 'var(--text)', fontWeight: 400 }}>{v.user.displayName ?? 'Sem nome'}</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{v.user.accountType ?? '—'} · Tipo: {v.type}</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
                   {v.createdAt ? new Date(v.createdAt).toLocaleDateString('pt-PT') : '—'}

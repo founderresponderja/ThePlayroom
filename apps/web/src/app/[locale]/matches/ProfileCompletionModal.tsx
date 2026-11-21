@@ -232,12 +232,12 @@ export default function ProfileCompletionModal({
   const accountHelp = ACCOUNT_HELP[accountType] ?? 'Escolhe o tipo que melhor descreve a tua conta.'
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[rgba(0,0,0,0.78)] px-4 py-8 backdrop-blur-sm">
-      <div className="w-full max-w-5xl rounded-[2rem] border border-[var(--border)] bg-[var(--bg)] shadow-2xl">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[rgba(0,0,0,0.78)] px-4 py-8">
+      <div className="w-full max-w-5xl rounded-[2rem] border border-[var(--border)] bg-[var(--bg)]">
         <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--primary)]">Completa o perfil</p>
-            <h2 className="text-2xl font-semibold text-[var(--text)]">Antes de veres os matches</h2>
+            <p className="text-xs text-[var(--accent)]">Completa o perfil</p>
+            <h2 className="text-2xl text-[var(--text)]">Antes de veres os matches</h2>
           </div>
           <button onClick={() => router.back()} className="rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[var(--text-muted)]">
             Voltar
@@ -247,7 +247,7 @@ export default function ProfileCompletionModal({
         <div className="grid gap-6 p-6 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-6">
             <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-              <h3 className="mb-3 text-lg font-semibold text-[var(--text)]">Fotos</h3>
+              <h3 className="mb-3 text-lg text-[var(--text)]">Fotos</h3>
               <PhotoUploader
                 photos={photos}
                 onUploadComplete={handleUploadComplete}
@@ -258,7 +258,7 @@ export default function ProfileCompletionModal({
 
             <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
               <div>
-                <h3 className="text-lg font-semibold text-[var(--text)]">Perfil base</h3>
+                <h3 className="text-lg text-[var(--text)]">Perfil base</h3>
                 <p className="text-sm text-[var(--text-muted)]">Bio até 2500 caracteres e tipo de conta.</p>
               </div>
               <label className="flex flex-col gap-2">
@@ -303,7 +303,7 @@ export default function ProfileCompletionModal({
             {accountType === 'SWING_CLUB' ? (
               <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-[var(--text)]">Perfil do clube</h3>
+                  <h3 className="text-lg text-[var(--text)]">Perfil do clube</h3>
                   <p className="text-sm text-[var(--text-muted)]">Clube tem acesso a eventos e, na versão paga, à gestão de reservas.</p>
                 </div>
                 <label className="flex flex-col gap-2">
@@ -319,7 +319,7 @@ export default function ProfileCompletionModal({
                   <textarea value={clubDescription} onChange={(event) => setClubDescription(event.target.value)} rows={3} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-[var(--text)] outline-none" />
                 </label>
                 <div className="grid gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <h4 className="font-semibold text-[var(--text)]">Evento rápido</h4>
+                  <h4 className="text-[var(--text)]">Evento rápido</h4>
                   <input placeholder="Título" value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] outline-none" />
                   <textarea placeholder="Descrição" value={eventDescription} onChange={(event) => setEventDescription(event.target.value)} rows={3} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] outline-none" />
                   <label className="flex flex-col gap-2 text-sm text-[var(--text)]">
@@ -343,7 +343,7 @@ export default function ProfileCompletionModal({
             {accountType === 'SEX_SHOP' ? (
               <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-[var(--text)]">Perfil da loja</h3>
+                  <h3 className="text-lg text-[var(--text)]">Perfil da loja</h3>
                   <p className="text-sm text-[var(--text-muted)]">A loja tem acesso apenas ao marketplace. Cada venda paga taxa da plataforma.</p>
                 </div>
                 <label className="flex flex-col gap-2">
@@ -351,11 +351,11 @@ export default function ProfileCompletionModal({
                   <input value={shopName} onChange={(event) => setShopName(event.target.value)} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-[var(--text)] outline-none" />
                 </label>
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-sm text-[var(--text-muted)]">
-                  <p className="font-semibold text-[var(--text)]">Taxa de marketplace</p>
+                  <p className="text-[var(--text)]">Taxa de marketplace</p>
                   <p>As lojas são avisadas que será cobrada uma taxa por cada compra no marketplace.</p>
                 </div>
                 <div className="grid gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <h4 className="font-semibold text-[var(--text)]">Importação massiva de produtos</h4>
+                  <h4 className="text-[var(--text)]">Importação massiva de produtos</h4>
                   <p className="text-xs text-[var(--text-muted)]">Uma linha por produto: Nome | Preço | Descrição | URL da imagem</p>
                   <textarea value={bulkProducts} onChange={(event) => setBulkProducts(event.target.value)} rows={8} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] outline-none" />
                 </div>
@@ -371,7 +371,7 @@ export default function ProfileCompletionModal({
 
           <aside className="space-y-4">
             <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-              <h3 className="text-lg font-semibold text-[var(--text)]">Estado</h3>
+              <h3 className="text-lg text-[var(--text)]">Estado</h3>
               <div className="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
                 <p>Fotos: {photos.length}</p>
                 <p>Bio: {bio.trim().length > 0 ? 'ok' : 'em falta'}</p>
@@ -380,7 +380,7 @@ export default function ProfileCompletionModal({
                 <p>Loja: {accountType === 'SEX_SHOP' ? (shop ? 'configurada' : 'em falta') : 'n/a'}</p>
               </div>
               <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-sm text-[var(--text-muted)]">
-                <p className="font-semibold text-[var(--text)]">Permissões</p>
+                <p className="text-[var(--text)]">Permissões</p>
                 <p>Single e casais: matches, kink test, eventos e marketplace.</p>
                 <p>Clube: eventos e, no plano pago, gestão de reservas.</p>
                 <p>Loja: apenas marketplace.</p>

@@ -10,23 +10,23 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         ← Voltar
       </Link>
 
-      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--primary)', borderRadius: '0.5rem', padding: '0.75rem', marginBottom: '1.5rem', color: 'var(--primary)', fontSize: '0.8rem' }}>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--primary)', borderRadius: '0.5rem', padding: '0.75rem', marginBottom: '1.5rem', color: 'var(--accent)', fontSize: '0.8rem' }}>
         ⚠️ <strong>AVISO IMPORTANTE:</strong> Este documento é um rascunho e deve ser revisto por um advogado qualificado antes do lançamento público.
       </div>
 
-      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400, marginBottom: '1.5rem' }}>
         Política de Privacidade e RGPD
       </h1>
 
       <div style={{ color: 'var(--text)', lineHeight: 1.8, fontSize: '0.9rem' }}>
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>1. Responsável pelo Tratamento de Dados</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>1. Responsável pelo Tratamento de Dados</h2>
           <p><strong>Controlador de Dados:</strong> Amplia Solutions, Lda., Portugal</p>
           <p><strong>Contacto do Encarregado de Protecção de Dados (DPO):</strong> legal@theplayroom.pt</p>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>2. Dados Recolhidos e Finalidade</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>2. Dados Recolhidos e Finalidade</h2>
           <p>Recolhemos os seguintes dados para fornecer o Serviço:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Dados de Identificação:</strong> Nome, e-mail, data de nascimento (para verificação de idade)</li>
@@ -39,7 +39,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>3. Base Legal (Artigo 6, RGPD)</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3. Base Legal (Artigo 6, RGPD)</h2>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Consentimento (Art. 6.1.a):</strong> Ao registar-se, consente o tratamento dos seus dados</li>
             <li><strong>Execução do Contrato (Art. 6.1.b):</strong> Dados necessários para fornecer o Serviço (pagamentos, mensagens, etc.)</li>
@@ -49,14 +49,14 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>4. Dados Sensíveis (Artigo 9, RGPD)</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>4. Dados Sensíveis (Artigo 9, RGPD)</h2>
           <p><strong>Preferências Sexuais e de Saúde:</strong> As preferências de kink e informações relacionadas são dados sensíveis sob o Artigo 9 do RGPD.</p>
           <p><strong>Consentimento Explícito:</strong> Ao aceitar a Política de Privacidade, concede consentimento explícito para o tratamento destes dados, conforme necessário para fornecer o Serviço de rede comunitária.</p>
           <p><strong>Segurança:</strong> Estes dados são armazenados de forma encriptada (AES-256 em repouso, TLS em trânsito) e acesso restrito.</p>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>5. Partilha de Dados com Terceiros</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>5. Partilha de Dados com Terceiros</h2>
           <p>Os seus dados podem ser partilhados com as seguintes categorias de processadores:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Clerk (Autenticação):</strong> Dados de login e identidade (conforme Política de Privacidade de Clerk)</li>
@@ -69,13 +69,13 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>6. Transferências Internacionais de Dados</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>6. Transferências Internacionais de Dados</h2>
           <p>Alguns processadores (Stripe, Cloudflare, Vercel) podem estar localizados fora da UE.</p>
           <p>Utilizamos Cláusulas Contratuais Padrão (SCCs) e outras garantias conforme RGPD para assegurar protecção adequada.</p>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>7. Retenção de Dados</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>7. Retenção de Dados</h2>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Dados de Conta Activa:</strong> Mantidos enquanto a conta estiver activa</li>
             <li><strong>Conta Eliminada:</strong> Dados anonimizados ou eliminados em até 30 dias, excepto conforme exigido por lei</li>
@@ -85,7 +85,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>8. Direitos do Titular de Dados</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>8. Direitos do Titular de Dados</h2>
           <p>Tem o direito de:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Direito de Acesso (Art. 15):</strong> Aceder aos seus dados a qualquer momento</li>
@@ -99,25 +99,25 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>9. Como Exercer os Seus Direitos</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>9. Como Exercer os Seus Direitos</h2>
           <p>Para exercer qualquer destes direitos, contacte-nos em: <strong>legal@theplayroom.pt</strong></p>
           <p>Responderemos dentro de 30 dias (RGPD Art. 12).</p>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>10. Reclamações</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>10. Reclamações</h2>
           <p>Se não ficar satisfeito com a resposta, tem o direito de apresentar uma reclamação à autoridade de supervisão competente:</p>
           <p><strong>CNPD - Comissão Nacional de Protecção de Dados, Portugal</strong></p>
           <p>www.cnpd.pt</p>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>11. Cookies e Rastreamento</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>11. Cookies e Rastreamento</h2>
           <p>Para informações sobre cookies, consulte a nossa <strong>Política de Cookies</strong>.</p>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>12. Segurança</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>12. Segurança</h2>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Encriptação End-to-End:</strong> Mensagens são encriptadas (NaCl sealed boxes)</li>
             <li><strong>TLS em Trânsito:</strong> Todos os dados em trânsito utilizam TLS 1.2+</li>
@@ -127,7 +127,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>13. Contacto</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>13. Contacto</h2>
           <p><strong>Encarregado de Protecção de Dados (DPO):</strong> legal@theplayroom.pt</p>
         </section>
 

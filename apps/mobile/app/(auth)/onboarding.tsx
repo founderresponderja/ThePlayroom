@@ -168,9 +168,9 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   inner: { flex: 1, padding: spacing.lg },
-  title: { color: colors.text, fontSize: 28, fontWeight: '700', marginBottom: spacing.xs },
+  title: { color: colors.text, fontSize: 28, fontWeight: 400, marginBottom: spacing.xs },
   subtitle: { color: colors.textMuted, fontSize: 15, marginBottom: spacing.lg },
-  label: { color: colors.text, fontSize: 14, fontWeight: '600', marginBottom: spacing.xs, marginTop: spacing.sm },
+  label: { color: colors.text, fontSize: 14, fontWeight: 400, marginBottom: spacing.xs, marginTop: spacing.sm },
   input: {
     backgroundColor: colors.surface,
     borderWidth: 1,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
   },
   optionText: { color: colors.textMuted, fontSize: 13 },
-  optionTextSelected: { color: 'white', fontWeight: '600' },
+  optionTextSelected: { color: 'white', fontWeight: 400 },
   error: { color: '#f87171', fontSize: 13, marginTop: spacing.sm },
   button: {
     marginTop: spacing.lg,
@@ -204,5 +204,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonDisabled: { opacity: 0.5 },
-  buttonText: { color: 'white', fontSize: 16, fontWeight: '700' },
+  buttonText: { color: 'white', fontSize: 16, fontWeight: 400 },
 })

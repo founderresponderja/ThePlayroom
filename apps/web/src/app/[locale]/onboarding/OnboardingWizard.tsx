@@ -302,7 +302,7 @@ export default function OnboardingWizard() {
                   }}
                 >
                   <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{type.emoji}</div>
-                  <div style={{ color: 'var(--text)', fontWeight: 'bold', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                  <div style={{ color: 'var(--text)', fontWeight: 400, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
                     {type.title}
                   </div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{type.description}</div>
@@ -310,11 +310,11 @@ export default function OnboardingWizard() {
               ))}
             </div>
 
-            {error && <p style={{ color: 'var(--primary)', marginBottom: '1rem' }}>{error}</p>}
+            {error && <p style={{ color: 'var(--error)', marginBottom: '1rem' }}>{error}</p>}
 
             {isDatingAccount(accountType) && (
               <div style={{ marginTop: '1rem', padding: '1rem', border: '1px solid var(--border)', borderRadius: '8px', background: 'var(--surface)' }}>
-                <p style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.25rem' }}>🧪 Kinky Test no início</p>
+                <p style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.25rem' }}>🧪 Kinky Test no início</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                   Singles e casais fazem o Kinky Test antes de concluir onboarding. Em casais, cada membro responde individualmente.
                 </p>
@@ -370,7 +370,7 @@ export default function OnboardingWizard() {
             {isCoupleAccount(accountType) && (
               <div style={{ display: 'grid', gap: '1rem' }}>
                 <div style={{ padding: '1rem', border: '1px solid var(--border)', borderRadius: '8px', background: 'var(--surface)' }}>
-                  <p style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.5rem' }}>Membro 1</p>
+                  <p style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.5rem' }}>Membro 1</p>
                   <select
                     value={member1Orientation}
                     onChange={(event) => setMember1Orientation(event.target.value as SexualOrientationOption)}
@@ -403,7 +403,7 @@ export default function OnboardingWizard() {
                 </div>
 
                 <div style={{ padding: '1rem', border: '1px solid var(--border)', borderRadius: '8px', background: 'var(--surface)' }}>
-                  <p style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.5rem' }}>Membro 2</p>
+                  <p style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.5rem' }}>Membro 2</p>
                   <select
                     value={member2Orientation}
                     onChange={(event) => setMember2Orientation(event.target.value as SexualOrientationOption)}
@@ -437,7 +437,7 @@ export default function OnboardingWizard() {
               </div>
             )}
 
-            {error && <p style={{ color: 'var(--primary)', marginTop: '1rem' }}>{error}</p>}
+            {error && <p style={{ color: 'var(--error)', marginTop: '1rem' }}>{error}</p>}
           </div>
         )}
 
@@ -465,7 +465,7 @@ export default function OnboardingWizard() {
               />
             </div>
 
-            {error && <p style={{ color: 'var(--primary)', marginBottom: '1rem' }}>{error}</p>}
+            {error && <p style={{ color: 'var(--error)', marginBottom: '1rem' }}>{error}</p>}
           </div>
         )}
 
@@ -514,7 +514,7 @@ export default function OnboardingWizard() {
               )}
             </div>
 
-            {error && <p style={{ color: 'var(--primary)', marginBottom: '1rem' }}>{error}</p>}
+            {error && <p style={{ color: 'var(--error)', marginBottom: '1rem' }}>{error}</p>}
           </div>
         )}
 
@@ -577,7 +577,7 @@ export default function OnboardingWizard() {
               </button>
             </div>
 
-            {error && <p style={{ color: 'var(--primary)', marginBottom: '1rem' }}>{error}</p>}
+            {error && <p style={{ color: 'var(--error)', marginBottom: '1rem' }}>{error}</p>}
           </div>
         )}
 

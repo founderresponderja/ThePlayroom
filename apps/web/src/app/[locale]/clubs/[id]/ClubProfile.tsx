@@ -53,9 +53,9 @@ export default function ClubProfile({ club, events, hasAcceptedReservation, loca
             onClick={() => router.push(`/${locale}/clubs`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>🏛️ {club.name}</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>🏛️ {club.name}</h1>
           {club.verified && (
-            <span style={{ background: 'var(--surface-2)', color: '#4ade80', fontSize: '0.7rem', padding: '2px 8px', borderRadius: '999px' }}>✅ Verificado</span>
+            <span style={{ background: 'var(--surface-2)', color: '#5FCB8A', fontSize: '0.7rem', padding: '2px 8px', borderRadius: '999px' }}>✅ Verificado</span>
           )}
         </div>
 
@@ -91,7 +91,7 @@ export default function ClubProfile({ club, events, hasAcceptedReservation, loca
         {/* Upcoming events */}
         {events.length > 0 && (
           <div>
-            <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 600, marginBottom: '0.75rem' }}>Próximos eventos</h2>
+            <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.75rem' }}>Próximos eventos</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {events.map(event => (
                 <div
@@ -104,12 +104,12 @@ export default function ClubProfile({ club, events, hasAcceptedReservation, loca
                   }}
                 >
                   <div>
-                    <p style={{ color: 'var(--text)', fontWeight: 600, fontSize: '0.9rem' }}>{event.title}</p>
+                    <p style={{ color: 'var(--text)', fontWeight: 400, fontSize: '0.9rem' }}>{event.title}</p>
                     <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.25rem' }}>📅 {formatDate(event.startsAt)}</p>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.25rem' }}>
                     {event.ticketed && event.priceCents && (
-                      <span style={{ color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600 }}>€{(event.priceCents / 100).toFixed(2)}</span>
+                      <span style={{ color: 'var(--accent)', fontSize: '0.85rem', fontWeight: 400 }}>€{(event.priceCents / 100).toFixed(2)}</span>
                     )}
                     {event.capacity && (
                       <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>👥 {event.capacity}</span>

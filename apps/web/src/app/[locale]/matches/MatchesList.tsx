@@ -54,7 +54,7 @@ export default function MatchesList({ locale }: { locale: string }) {
             onClick={() => router.push(`/${locale}/feed`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>💬 Os teus matches</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>💬 Os teus matches</h1>
         </div>
 
         {loading && <p style={{ color: 'var(--text-muted)' }}>A carregar...</p>}
@@ -110,7 +110,7 @@ export default function MatchesList({ locale }: { locale: string }) {
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>🍍</div>
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ color: 'var(--text)', fontWeight: 600 }}>{match.user.displayName ?? 'Anónimo'}</p>
+                <p style={{ color: 'var(--text)', fontWeight: 400 }}>{match.user.displayName ?? 'Anónimo'}</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Match! Envia uma mensagem 💬</p>
               </div>
               <span style={{ color: 'var(--text-muted)', fontSize: '1.25rem' }}>›</span>

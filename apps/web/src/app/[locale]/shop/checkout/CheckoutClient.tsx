@@ -52,20 +52,20 @@ export default function CheckoutClient({
             onClick={() => router.push(`/${locale}/shop`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>🔒 Checkout</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>🔒 Checkout</h1>
         </div>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.5rem', marginBottom: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
             <span style={{ color: 'var(--text-muted)' }}>Encomenda #{orderId}</span>
-            <span style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '1.25rem' }}>
+            <span style={{ color: 'var(--accent)', fontWeight: 400, fontSize: '1.25rem' }}>
               €{(totalCents / 100).toFixed(2)}
             </span>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.5rem' }}>
             Vais ser redirigido para a página segura de pagamento do Stripe.
           </p>
-          {error && <p style={{ color: 'var(--primary)', fontSize: '0.85rem', marginBottom: '1rem' }}>{error}</p>}
+          {error && <p style={{ color: 'var(--error)', fontSize: '0.85rem', marginBottom: '1rem' }}>{error}</p>}
           <button
             onClick={() => void handlePayment()}
             disabled={loading}

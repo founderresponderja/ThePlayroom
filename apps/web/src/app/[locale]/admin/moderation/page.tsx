@@ -31,7 +31,7 @@ export default async function AdminModerationPage({ params }: { params: { locale
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', padding: '1.5rem' }}>
-      <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem' }}>🖼️ Moderação</h1>
+      <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400, marginBottom: '1rem' }}>🖼️ Moderação</h1>
       <ModerationQueue initialPhotos={photos} />
     </div>
   )

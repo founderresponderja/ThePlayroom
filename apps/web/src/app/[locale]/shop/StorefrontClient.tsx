@@ -46,7 +46,7 @@ export default function StorefrontClient({
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>🛍️ Marketplace</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>🛍️ Marketplace</h1>
         </div>
 
         <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
@@ -104,12 +104,12 @@ export default function StorefrontClient({
                 ) : '🛍️'}
               </div>
               <div style={{ padding: '0.875rem' }}>
-                <p style={{ color: 'var(--text)', fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{product.title}</p>
+                <p style={{ color: 'var(--text)', fontWeight: 400, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{product.title}</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '0.5rem' }}>{product.shopName}</p>
                 {product.category && (
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '0.5rem' }}>{product.category}</p>
                 )}
-                <p style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '1rem' }}>
+                <p style={{ color: 'var(--accent)', fontWeight: 400, fontSize: '1rem' }}>
                   €{(product.priceCents / 100).toFixed(2)}
                 </p>
               </div>

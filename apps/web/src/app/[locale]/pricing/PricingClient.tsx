@@ -71,7 +71,7 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 700 }}>🍍 Planos</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400 }}>🍍 Planos</h1>
         </div>
 
         {/* Interval toggle */}
@@ -82,7 +82,7 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
               onClick={() => setBillingInterval(i)}
               style={{
                 padding: '0.5rem 1.25rem', borderRadius: '0.375rem', border: 'none',
-                cursor: 'pointer', fontSize: '0.85rem', fontWeight: 500,
+                cursor: 'pointer', fontSize: '0.85rem', fontWeight: 400,
                 background: billingInterval === i ? 'var(--primary)' : 'transparent',
                 color: billingInterval === i ? 'white' : 'var(--text-muted)',
                 transition: 'all 0.2s',
@@ -96,7 +96,7 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
         {/* Free plan */}
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '1rem', padding: '1.5rem', marginBottom: '1rem' }}>
           <h2 style={{ color: 'var(--text)', marginBottom: '0.25rem' }}>Gratuito</h2>
-          <p style={{ color: 'var(--primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>€0</p>
+          <p style={{ color: 'var(--accent)', fontSize: '1.5rem', fontWeight: 400, marginBottom: '1rem' }}>€0</p>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {FREE_FEATURES.map(f => (
               <li key={f} style={{ color: 'var(--text-muted)', fontSize: '0.85rem', display: 'flex', gap: '0.5rem' }}>
@@ -108,7 +108,7 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
 
         {/* VIP plan */}
         <div style={{ background: 'var(--surface)', border: '2px solid var(--primary)', borderRadius: '1rem', padding: '1.5rem', marginBottom: '2rem', position: 'relative' }}>
-          <div style={{ position: 'absolute', top: '-12px', left: '1.5rem', background: 'var(--primary)', color: 'white', fontSize: '0.7rem', fontWeight: 700, padding: '2px 10px', borderRadius: '999px' }}>
+          <div style={{ position: 'absolute', top: '-12px', left: '1.5rem', background: 'var(--primary)', color: 'white', fontSize: '0.7rem', fontWeight: 400, padding: '2px 10px', borderRadius: '999px' }}>
             RECOMENDADO
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
@@ -116,10 +116,10 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
               <h2 style={{ color: 'var(--text)' }}>
                 VIP {pricing ? `${pricing.emoji} ${pricing.label}` : ''}
               </h2>
-              {isVip && <span style={{ color: '#4ade80', fontSize: '0.8rem' }}>✅ Plano actual</span>}
+              {isVip && <span style={{ color: '#5FCB8A', fontSize: '0.8rem' }}>✅ Plano actual</span>}
             </div>
             <div style={{ textAlign: 'right' }}>
-              <p style={{ color: 'var(--primary)', fontSize: '1.75rem', fontWeight: 700 }}>
+              <p style={{ color: 'var(--accent)', fontSize: '1.75rem', fontWeight: 400 }}>
                 {pricing ? (billingInterval === 'monthly' ? pricing.monthly : pricing.annual) : '—'}
               </p>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
@@ -130,7 +130,7 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
             {VIP_FEATURES.map(f => (
               <li key={f} style={{ color: 'var(--text)', fontSize: '0.85rem', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: 'var(--primary)' }}>✓</span> {f}
+                <span style={{ color: 'var(--accent)' }}>✓</span> {f}
               </li>
             ))}
           </ul>

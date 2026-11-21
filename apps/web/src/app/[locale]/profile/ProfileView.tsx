@@ -96,19 +96,19 @@ export default function ProfileView({
         )}
 
         {/* Gradient overlay */}
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to top, rgba(11,7,8,0.95), transparent)' }} />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to top, rgba(15,10,12,0.95), transparent)' }} />
 
         {/* Name + badges */}
         <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-            <h1 style={{ color: 'white', fontSize: '1.5rem', fontWeight: 700 }}>{user.displayName ?? 'Anónimo'}</h1>
+            <h1 style={{ color: 'white', fontSize: '1.5rem', fontWeight: 400 }}>{user.displayName ?? 'Anónimo'}</h1>
             {user.verificationLevel && user.verificationLevel !== 'none' && (
               <span title={`Verificado: ${user.verificationLevel}`}>
                 {VERIFICATION_BADGES[user.verificationLevel]}
               </span>
             )}
             {user.isVip && (
-              <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px', fontWeight: 600 }}>VIP</span>
+              <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px', fontWeight: 400 }}>VIP</span>
             )}
           </div>
           <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.85rem' }}>
@@ -131,7 +131,7 @@ export default function ProfileView({
         {/* Bio */}
         {profile?.bio && (
           <section style={{ marginBottom: '1.5rem' }}>
-            <h2 style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Sobre mim</h2>
+            <h2 style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '0.5rem' }}>Sobre mim</h2>
             <p style={{ color: 'var(--text)', fontSize: '0.95rem', lineHeight: 1.6 }}>{profile.bio}</p>
           </section>
         )}
@@ -139,11 +139,11 @@ export default function ProfileView({
         {/* Archetype */}
         {archetypeData && (
           <section style={{ marginBottom: '1.5rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1rem' }}>
-            <h2 style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Arquétipo</h2>
+            <h2 style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '0.5rem' }}>Arquétipo</h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <span style={{ fontSize: '1.75rem' }}>{archetypeData.emoji}</span>
               <div>
-                <p style={{ color: 'var(--text)', fontWeight: 600 }}>{archetypeData.title}</p>
+                <p style={{ color: 'var(--text)', fontWeight: 400 }}>{archetypeData.title}</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{archetypeData.description}</p>
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function ProfileView({
         {/* Public kink tags */}
         {publicTags.length > 0 && (
           <section style={{ marginBottom: '1.5rem' }}>
-            <h2 style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.75rem' }}>Interesses</h2>
+            <h2 style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '0.75rem' }}>Interesses</h2>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {publicTags.map(tag => (
                 <span key={tag} style={{ background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-muted)', padding: '0.3rem 0.75rem', borderRadius: '999px', fontSize: '0.8rem' }}>

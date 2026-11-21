@@ -71,7 +71,7 @@ export default function AdminDashboard({
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       <div style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)', padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <span style={{ color: 'var(--text)', fontWeight: 700, fontSize: '1.1rem' }}>🍍 Admin</span>
+          <span style={{ color: 'var(--text)', fontWeight: 400, fontSize: '1.1rem' }}>🍍 Admin</span>
           <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px' }}>The Playroom</span>
         </div>
         <button
@@ -104,7 +104,7 @@ export default function AdminDashboard({
         </div>
 
         <div style={{ flex: 1, padding: '1.5rem', overflowY: 'auto' }}>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400, marginBottom: '1.5rem' }}>
             📊 Visão geral
           </h1>
 
@@ -118,7 +118,7 @@ export default function AdminDashboard({
                 }}
               >
                 <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{card.icon}</div>
-                <div style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+                <div style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400, marginBottom: '0.25rem' }}>
                   {card.value}
                 </div>
                 <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{card.label}</div>
@@ -127,7 +127,7 @@ export default function AdminDashboard({
           </div>
 
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.25rem' }}>
-            <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 600, marginBottom: '1rem' }}>
+            <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '1rem' }}>
               Utilizadores por tipo de conta
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -136,7 +136,7 @@ export default function AdminDashboard({
                   <span style={{ color: 'var(--text)', fontSize: '0.85rem' }}>
                     {ACCOUNT_TYPE_LABELS[item.accountType] ?? item.accountType}
                   </span>
-                  <span style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem' }}>{item.count}</span>
+                  <span style={{ color: 'var(--accent)', fontWeight: 400, fontSize: '0.9rem' }}>{item.count}</span>
                 </div>
               ))}
             </div>

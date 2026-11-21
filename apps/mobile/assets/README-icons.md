@@ -1,13 +1,8 @@
-# App Icons
+# Ícones da app
 
-Replace these files before submitting to app stores:
-- icon.png (1024x1024) — main app icon
-- adaptive-icon.png (1024x1024) — Android adaptive icon foreground
-- splash.png (1284x2778) — splash screen
+Gerados a partir do Manual de Identidade Visual da The Playroom (ananás invertido com máscara, paleta Rubi):
+- icon.png (1024x1024): ananás Rosa Claro com máscara Noite sobre Rubi #E5233F
+- adaptive-icon.png (1024x1024): só o símbolo, dentro da zona segura de 66 %; fundo #E5233F em app.json
+- splash.png (1284x2778): símbolo e nome sobre Noite #0F0A0C
 
-Current placeholder uses the default Expo icon.
-For production, use a pineapple design with:
-- Background: #0B0708
-- Pineapple body: #FF1F3D
-- Leaves: #4ade80
-- Accents: #FF2E9A
+Não redesenhar o símbolo: usar sempre estes ficheiros ou os SVG em apps/web/public/brand.

@@ -187,7 +187,7 @@ export default function MessageThread({
           style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
         >←</button>
         <div>
-          <p style={{ color: 'var(--text)', fontWeight: 600 }}>{otherDisplayName}</p>
+          <p style={{ color: 'var(--text)', fontWeight: 400 }}>{otherDisplayName}</p>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>🔒 Encriptação ponta-a-ponta</p>
         </div>
       </div>

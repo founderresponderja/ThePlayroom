@@ -10,17 +10,17 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
         ← Voltar
       </Link>
 
-      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--primary)', borderRadius: '0.5rem', padding: '0.75rem', marginBottom: '1.5rem', color: 'var(--primary)', fontSize: '0.8rem' }}>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--primary)', borderRadius: '0.5rem', padding: '0.75rem', marginBottom: '1.5rem', color: 'var(--accent)', fontSize: '0.8rem' }}>
         ⚠️ <strong>AVISO IMPORTANTE:</strong> Este documento é um rascunho e deve ser revisto por um advogado qualificado antes do lançamento público.
       </div>
 
-      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400, marginBottom: '1.5rem' }}>
         Regras da Comunidade
       </h1>
 
       <div style={{ color: 'var(--text)', lineHeight: 1.8, fontSize: '0.9rem' }}>
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>1. Princípios Fundamentais</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>1. Princípios Fundamentais</h2>
           <p>The Playroom é uma comunidade baseada em três princípios:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Consentimento:</strong> Todas as interacções devem ser consensuais e respeitosas</li>
@@ -30,7 +30,7 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>2. O que é Permitido</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>2. O que é Permitido</h2>
           <p>Conteúdo adulto consensual entre adultos (18+):</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li>Partilha de fotos e vídeos de adultos (consentimento informado obrigatório)</li>
@@ -41,10 +41,10 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>3. O que NÃO é Permitido (Tolerância Zero)</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3. O que NÃO é Permitido (Tolerância Zero)</h2>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>3.1 Conteúdo de Menores</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3.1 Conteúdo de Menores</h3>
             <p><strong>Tolerância Zero.</strong> Qualquer conteúdo que envolva menores (pessoas com menos de 18 anos), incluindo:</p>
             <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
               <li>Imagens ou vídeos sexuais de menores (CSAM)</li>
@@ -55,13 +55,13 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>3.2 Imagens Não Consensuais (NCII / Revenge Porn)</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3.2 Imagens Não Consensuais (NCII / Revenge Porn)</h3>
             <p>Partilha de imagens ou vídeos íntimos sem consentimento explícito da pessoa retratada.</p>
             <p><strong>Consequência:</strong> Eliminação imediata de conteúdo, suspensão ou ban permanente.</p>
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>3.3 Assédio e Abuso</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3.3 Assédio e Abuso</h3>
             <p>Comportamento que prejudica ou intimida outros membros:</p>
             <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
               <li>Mensagens sexuais não solicitadas ou repetidas depois de recusa</li>
@@ -72,19 +72,19 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>3.4 Spam e Publicidade</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3.4 Spam e Publicidade</h3>
             <p>Mensagens repetidas ou publicidade não autorizada.</p>
             <p><strong>Consequência:</strong> Remoção de conteúdo, suspensão de privilégios de mensagem, ou ban.</p>
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>3.5 Perfis Falsos ou Enganosos</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3.5 Perfis Falsos ou Enganosos</h3>
             <p>Criar perfis com informação falsa, impersonação, ou intent fraudulenta.</p>
             <p><strong>Consequência:</strong> Eliminação de conta, ban permanente.</p>
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>3.6 Conteúdo Ilegal</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3.6 Conteúdo Ilegal</h3>
             <p>Qualquer conteúdo que viole a lei portuguesa ou europeia, incluindo:</p>
             <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
               <li>Materiais de narcóticos ou armas ilegais</li>
@@ -96,7 +96,7 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>4. Como Denunciar Conteúdo</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>4. Como Denunciar Conteúdo</h2>
           <p>Se encontra conteúdo que viola estas regras:</p>
           <ol style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             {/* eslint-disable-next-line react/no-unescaped-entities */}
@@ -108,7 +108,7 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>5. Consequências de Violações</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>5. Consequências de Violações</h2>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>1ª Violação Menor:</strong> Aviso escrito</li>
             <li><strong>2ª Violação:</strong> Suspensão temporária (1-7 dias)</li>
@@ -118,7 +118,7 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>6. Apelo de Decisões</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>6. Apelo de Decisões</h2>
           <p>Se acredita que a sua conta foi suspensa por engano, pode apelar contactando safety@theplayroom.pt com:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li>Número da sua conta</li>
@@ -129,7 +129,7 @@ export default function GuidelinesPage({ params }: { params: { locale: string } 
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>7. Contacto de Segurança</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>7. Contacto de Segurança</h2>
           <p><strong>Para denúncias de segurança e conteúdo ilegal:</strong> safety@theplayroom.pt</p>
         </section>
 

@@ -99,7 +99,7 @@ export default function ShopOrdersClient({
               <div key={order.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                   <div>
-                    <p style={{ color: 'var(--text)', fontWeight: 700 }}>Encomenda #{order.id}</p>
+                    <p style={{ color: 'var(--text)', fontWeight: 400 }}>Encomenda #{order.id}</p>
                     <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                       Buyer: {order.buyerDisplayName ?? 'Utilizador'} · {order.createdAt ? new Date(order.createdAt).toLocaleString('pt-PT') : '—'}
                     </p>

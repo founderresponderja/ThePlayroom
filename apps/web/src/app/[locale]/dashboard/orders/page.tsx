@@ -75,7 +75,7 @@ export default async function BuyerOrdersPage({ params }: { params: { locale: st
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {detailedOrders.map((order) => (
               <div key={order.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1rem' }}>
-                <p style={{ color: 'var(--text)', fontWeight: 700 }}>Encomenda #{order.id}</p>
+                <p style={{ color: 'var(--text)', fontWeight: 400 }}>Encomenda #{order.id}</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                   {order.createdAt ? new Date(order.createdAt).toLocaleString('pt-PT') : '—'}
                 </p>

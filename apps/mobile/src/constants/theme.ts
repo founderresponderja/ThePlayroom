@@ -1,14 +1,16 @@
 export const colors = {
-  bg: '#0B0708',
-  surface: '#171012',
-  surface2: '#211519',
-  border: '#2A1B20',
-  primary: '#FF1F3D',
-  primaryHover: '#E60028',
-  accent: '#FF2E9A',
-  accent2: '#C8007A',
-  text: '#F6EEF0',
-  textMuted: '#B69AA1',
+  bg: '#0F0A0C',
+  surface: '#1A1215',
+  surface2: '#241A1E',
+  border: '#33232A',
+  primary: '#E5233F',
+  primaryHover: '#C81D36',
+  accent: '#F0368F',
+  accent2: '#C0136F',
+  text: '#F7E9ED',
+  textMuted: '#B39CA3',
+  success: '#5FCB8A',
+  error: '#FF8577',
 }
 
 export const spacing = {

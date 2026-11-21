@@ -30,11 +30,11 @@ export default function MapView({ lat, lng, exact = false, zoom = 13, height = '
         center: { lat, lng },
         zoom,
         styles: [
-          { elementType: 'geometry',           stylers: [{ color: '#0B0708' }] },
-          { elementType: 'labels.text.stroke', stylers: [{ color: '#0B0708' }] },
-          { elementType: 'labels.text.fill',   stylers: [{ color: '#B69AA1' }] },
-          { featureType: 'road',  elementType: 'geometry', stylers: [{ color: '#2A1B20' }] },
-          { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#171012' }] },
+          { elementType: 'geometry',           stylers: [{ color: '#0F0A0C' }] },
+          { elementType: 'labels.text.stroke', stylers: [{ color: '#0F0A0C' }] },
+          { elementType: 'labels.text.fill',   stylers: [{ color: '#B39CA3' }] },
+          { featureType: 'road',  elementType: 'geometry', stylers: [{ color: '#33232A' }] },
+          { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#1A1215' }] },
         ],
         disableDefaultUI: true,
         zoomControl: true,
@@ -50,19 +50,19 @@ export default function MapView({ lat, lng, exact = false, zoom = 13, height = '
           icon: {
             path:          google.maps.SymbolPath.CIRCLE,
             scale:         10,
-            fillColor:     '#FF1F3D',
+            fillColor:     '#E5233F',
             fillOpacity:   1,
-            strokeColor:   '#FF2E9A',
+            strokeColor:   '#F0368F',
             strokeWeight:  2,
           },
         })
       } else {
         // Show approximate area circle
         new google.maps.Circle({
-          strokeColor:   '#FF1F3D',
+          strokeColor:   '#E5233F',
           strokeOpacity: 0.6,
           strokeWeight:  2,
-          fillColor:     '#FF1F3D',
+          fillColor:     '#E5233F',
           fillOpacity:   0.08,
           map,
           center: { lat, lng },
@@ -88,7 +88,7 @@ export default function MapView({ lat, lng, exact = false, zoom = 13, height = '
       {!exact && (
         <div style={{
           position: 'absolute', bottom: '0.75rem', left: '50%', transform: 'translateX(-50%)',
-          background: 'rgba(11,7,8,0.85)', color: 'var(--text-muted)', fontSize: '0.75rem',
+          background: 'rgba(15,10,12,0.85)', color: 'var(--text-muted)', fontSize: '0.75rem',
           padding: '4px 12px', borderRadius: '999px', whiteSpace: 'nowrap',
         }}>
           🔒 Localização aproximada — exacta após reserva aceite

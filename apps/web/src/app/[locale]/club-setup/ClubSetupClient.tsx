@@ -75,7 +75,7 @@ export default function ClubSetupClient({
           >
             ←
           </button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.35rem', fontWeight: 700 }}>🏛️ Configurar Swing Club</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.35rem', fontWeight: 400 }}>🏛️ Configurar Swing Club</h1>
         </div>
 
         <p style={{ color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
@@ -140,7 +140,7 @@ export default function ClubSetupClient({
           </label>
 
           {error && <p style={{ color: '#f87171', fontSize: '0.85rem' }}>{error}</p>}
-          {success && <p style={{ color: '#4ade80', fontSize: '0.85rem' }}>Clube criado com sucesso. A redirecionar...</p>}
+          {success && <p style={{ color: '#5FCB8A', fontSize: '0.85rem' }}>Clube criado com sucesso. A redirecionar...</p>}
 
           <button
             type="submit"

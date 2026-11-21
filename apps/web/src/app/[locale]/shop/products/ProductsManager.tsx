@@ -18,7 +18,7 @@ type Shop = { id: number; name: string }
 
 const STATUS_COLORS: Record<string, string> = {
   pending: '#fbbf24',
-  approved: '#4ade80',
+  approved: '#5FCB8A',
   rejected: '#f87171',
 }
 
@@ -94,7 +94,7 @@ export default function ProductsManager({
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <button onClick={() => router.push(`/${locale}/shop-setup`)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}>←</button>
-            <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>📦 {shop.name} — Produtos</h1>
+            <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>📦 {shop.name} — Produtos</h1>
           </div>
           <button
             onClick={() => setShowForm(true)}
@@ -190,7 +190,7 @@ export default function ProductsManager({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                    <p style={{ color: 'var(--text)', fontWeight: 600 }}>{product.title}</p>
+                    <p style={{ color: 'var(--text)', fontWeight: 400 }}>{product.title}</p>
                     <span style={{
                       color: STATUS_COLORS[product.moderationStatus ?? 'pending'],
                       fontSize: '0.7rem', padding: '1px 6px',
@@ -200,7 +200,7 @@ export default function ProductsManager({
                       {product.moderationStatus ?? 'pending'}
                     </span>
                   </div>
-                  <p style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '0.95rem' }}>
+                  <p style={{ color: 'var(--accent)', fontWeight: 400, fontSize: '0.95rem' }}>
                     €{(product.priceCents / 100).toFixed(2)}
                   </p>
                   {product.category && (
@@ -213,7 +213,7 @@ export default function ProductsManager({
                     onClick={() => void handleToggleActive(product)}
                     style={{
                       background: product.active ? '#14532d' : 'var(--surface-2)',
-                      color: product.active ? '#4ade80' : 'var(--text-muted)',
+                      color: product.active ? '#5FCB8A' : 'var(--text-muted)',
                       border: 'none', borderRadius: '0.5rem',
                       padding: '0.5rem 0.75rem', cursor: 'pointer', fontSize: '0.75rem',
                     }}

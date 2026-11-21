@@ -10,17 +10,17 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         ← Voltar
       </Link>
 
-      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--primary)', borderRadius: '0.5rem', padding: '0.75rem', marginBottom: '1.5rem', color: 'var(--primary)', fontSize: '0.8rem' }}>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--primary)', borderRadius: '0.5rem', padding: '0.75rem', marginBottom: '1.5rem', color: 'var(--accent)', fontSize: '0.8rem' }}>
         ⚠️ <strong>AVISO IMPORTANTE:</strong> Este documento é um rascunho e deve ser revisto por um advogado qualificado antes do lançamento público.
       </div>
 
-      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400, marginBottom: '1.5rem' }}>
         Termos de Vendedor
       </h1>
 
       <div style={{ color: 'var(--text)', lineHeight: 1.8, fontSize: '0.9rem' }}>
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>1. Elegibilidade</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>1. Elegibilidade</h2>
           <p>Para operar uma loja (conta SEX_SHOP) em The Playroom, deve:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li>Ser maior de 18 anos</li>
@@ -31,7 +31,7 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>2. Onboarding via Stripe Connect</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>2. Onboarding via Stripe Connect</h2>
           <p><strong>KYC Obrigatório:</strong> Stripe Connect requer verificação de identidade (KYC) antes de processar pagamentos.</p>
           <p>Deve fornecer:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
@@ -43,7 +43,7 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>3. Produtos Permitidos</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>3. Produtos Permitidos</h2>
           <p>Artigos adultos legais e apropriados:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li>Produtos de bem-estar sexual (vibrador, lubrificantes, etc.)</li>
@@ -54,7 +54,7 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>4. Produtos Proibidos</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>4. Produtos Proibidos</h2>
           <p><strong>Tolerância Zero para:</strong></p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li>Qualquer item ilegal conforme lei portuguesa ou europeia</li>
@@ -66,14 +66,14 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>5. Comissão da Plataforma</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>5. Comissão da Plataforma</h2>
           <p><strong>Taxa Padrão:</strong> 10% sobre o valor bruto da transacção</p>
           <p><strong>Taxas por Categoria (variável):</strong> 7%-15% conforme produto e categoria</p>
           <p><strong>Exemplo:</strong> Venda de €100 com 10% de comissão = €10 para plataforma, €90 para vendedor (antes de taxes/fees de Stripe)</p>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>6. Pagamentos e Payouts</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>6. Pagamentos e Payouts</h2>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li><strong>Processador:</strong> Stripe Connect (não Amplia Solutions)</li>
             <li><strong>Frequência de Payouts:</strong> Semanal (sexta-feira) por padrão, conforme Stripe</li>
@@ -84,10 +84,10 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>7. Responsabilidades do Vendedor</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>7. Responsabilidades do Vendedor</h2>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>7.1 Conformidade Fiscal</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>7.1 Conformidade Fiscal</h3>
             <p>Você é responsável por:</p>
             <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
               <li>Relatar rendimentos obtidos (Finanças / IRS)</li>
@@ -97,7 +97,7 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>7.2 Informação do Produto</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>7.2 Informação do Produto</h3>
             <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
               <li>Descrição exacta e honesta dos produtos</li>
               <li>Indicação clara de material, composição, e warnings (alérgenos, etc.)</li>
@@ -107,7 +107,7 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>7.3 Direito de Devolução (UE - 14 dias)</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>7.3 Direito de Devolução (UE - 14 dias)</h3>
             <p>Conforme Directiva 2011/83/UE, o cliente tem direito a devolver produtos dentro de 14 dias sem justificação, excepto:</p>
             <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
               <li>Produtos abertos/usados (excepto teste razoável)</li>
@@ -117,13 +117,13 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
           </div>
 
           <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>7.4 Responsabilidade Civil</h3>
+            <h3 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.5rem' }}>7.4 Responsabilidade Civil</h3>
             <p>Você é responsável por danos causados pelos seus produtos, incluindo lesões, reacções alérgicas, ou falha de produto. Recomenda-se seguro de responsabilidade civil.</p>
           </div>
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>8. Moderação e Remoção de Produtos</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>8. Moderação e Remoção de Produtos</h2>
           <p>Amplia Solutions reserva-se o direito de:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
             <li>Remover produtos que violem os Termos de Vendedor sem aviso prévio</li>
@@ -133,7 +133,7 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>9. Rescisão da Conta de Vendedor</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>9. Rescisão da Conta de Vendedor</h2>
           <p><strong>Rescisão por Vendedor:</strong> Pode encerrar a loja a qualquer momento contactando sellers@theplayroom.pt</p>
           <p><strong>Rescisão por Plataforma:</strong> Amplia Solutions pode encerrar a loja se:</p>
           <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
@@ -145,7 +145,7 @@ export default function SellerTermsPage({ params }: { params: { locale: string }
         </section>
 
         <section style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>10. Contacto de Vendedor</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400, marginBottom: '0.5rem' }}>10. Contacto de Vendedor</h2>
           <p><strong>Para questões de vendedor:</strong> sellers@theplayroom.pt</p>
         </section>
 

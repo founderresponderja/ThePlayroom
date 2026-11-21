@@ -1,18 +1,28 @@
+@font-face {
+  font-family: 'Max';
+  src: url('/fonts/Max-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #0B0708;
-  --surface: #171012;
-  --surface-2: #211519;
-  --border: #2A1B20;
-  --primary: #FF1F3D;
-  --primary-hover: #E60028;
-  --accent: #FF2E9A;
-  --accent-2: #C8007A;
-  --text: #F6EEF0;
-  --text-muted: #B69AA1;
+  --bg: #0F0A0C;
+  --surface: #1A1215;
+  --surface-2: #241A1E;
+  --border: #33232A;
+  --primary: #E5233F;
+  --primary-hover: #C81D36;
+  --accent: #F0368F;
+  --accent-2: #C0136F;
+  --text: #F7E9ED;
+  --text-muted: #B39CA3;
+  --success: #5FCB8A;
+  --error: #FF8577;
   --font-display: "Max", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-body: "Max", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
@@ -20,14 +30,16 @@
 [data-theme="light"] {
   --bg: #FFF6F8;
   --surface: #FFFFFF;
-  --surface-2: #FFEDF2;
-  --border: #F2D6DE;
-  --primary: #E60028;
-  --primary-hover: #C2001F;
-  --accent: #D6006E;
-  --accent-2: #A8005A;
+  --surface-2: #FBEDF1;
+  --border: #EED6DD;
+  --primary: #C81D36;
+  --primary-hover: #A8172D;
+  --accent: #B8126A;
+  --accent-2: #8E0F52;
   --text: #1A0E12;
   --text-muted: #6B4A54;
+  --success: #1E7A4A;
+  --error: #B42318;
 }
 
 * {
@@ -57,7 +69,7 @@ body {
 }
 
 .animate-float {
-  animation: float 3s ease-in-out infinite;
+  animation: none;
 }
 
 .animate-fade-in-up {
@@ -69,10 +81,10 @@ body {
   color: white;
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
-  font-weight: 600;
+  font-weight: 400;
   border: none;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.15s;
 }
 
 .btn-primary:hover {
@@ -84,7 +96,7 @@ body {
   color: var(--text);
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
-  font-weight: 600;
+  font-weight: 400;
   border: 1px solid var(--border);
   cursor: pointer;
   transition: border-color 0.2s;
@@ -113,4 +125,8 @@ body {
   padding: 0.75rem 1rem;
   border-radius: 9999px;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

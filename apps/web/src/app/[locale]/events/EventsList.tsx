@@ -40,9 +40,9 @@ export default function EventsList({ events, userReservationEventIds, isVip, loc
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>📅 Eventos</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>📅 Eventos</h1>
           {isVip && (
-            <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>VIP</span>
+            <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px', fontWeight: 400 }}>VIP</span>
           )}
         </div>
 
@@ -70,10 +70,10 @@ export default function EventsList({ events, userReservationEventIds, isVip, loc
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-                  <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 600, flex: 1 }}>{event.title}</h2>
+                  <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, flex: 1 }}>{event.title}</h2>
                   <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0, marginLeft: '1rem' }}>
                     {isVip && (
-                      <span style={{ background: 'var(--surface-2)', color: 'var(--primary)', fontSize: '0.65rem', padding: '2px 6px', borderRadius: '999px', border: '1px solid var(--primary)' }}>
+                      <span style={{ background: 'var(--surface-2)', color: 'var(--accent)', fontSize: '0.65rem', padding: '2px 6px', borderRadius: '999px', border: '1px solid var(--primary)' }}>
                         Prioridade VIP
                       </span>
                     )}

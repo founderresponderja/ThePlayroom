@@ -70,7 +70,7 @@ export default function PushNotificationManager({ userId }: { userId: number }) 
     }}>
       <span style={{ fontSize: '1.5rem' }}>🍍</span>
       <div style={{ flex: 1 }}>
-        <p style={{ color: 'var(--text)', fontSize: '0.85rem', fontWeight: 600 }}>
+        <p style={{ color: 'var(--text)', fontSize: '0.85rem', fontWeight: 400 }}>
           Activar notificações
         </p>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>

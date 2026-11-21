@@ -249,7 +249,7 @@ export default function KinkTest() {
         <div style={{ marginBottom: '2rem' }}>
           <h1 style={{ color: 'var(--text)', marginBottom: '0.5rem' }}>The Kink Test 🍍</h1>
           {coupleMode && (
-            <p style={{ color: 'var(--primary)', marginBottom: '0.5rem', fontWeight: 600 }}>
+            <p style={{ color: 'var(--accent)', marginBottom: '0.5rem', fontWeight: 400 }}>
               Casal: responder individualmente (Membro {memberIndex + 1}/2)
             </p>
           )}
@@ -288,7 +288,7 @@ export default function KinkTest() {
               }}
             >
               <div style={{ marginBottom: '1rem' }}>
-                <div style={{ color: 'var(--text)', fontWeight: 'bold', marginBottom: '0.25rem' }}>
+                <div style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.25rem' }}>
                   {question.label}
                 </div>
                 {question.description && (
@@ -317,9 +317,9 @@ export default function KinkTest() {
                       cursor: 'pointer',
                       flex: 1,
                       textAlign: 'center',
-                      textTransform: 'uppercase',
+                      
                       fontSize: '0.75rem',
-                      fontWeight: 'bold',
+                      fontWeight: 400,
                     }}
                   >
                     {rating === 'yes' ? 'Sim' : rating === 'no' ? 'Não' : 'Talvez'}
@@ -330,7 +330,7 @@ export default function KinkTest() {
           ))}
         </div>
 
-        {error && <p style={{ color: 'var(--primary)', marginBottom: '1rem' }}>{error}</p>}
+        {error && <p style={{ color: 'var(--error)', marginBottom: '1rem' }}>{error}</p>}
 
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'space-between' }}>
           <button

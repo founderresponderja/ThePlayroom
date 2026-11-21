@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   inner: { flex: 1, padding: spacing.lg, justifyContent: 'center' },
   logo: { fontSize: 48, textAlign: 'center', marginBottom: spacing.sm },
-  title: { fontSize: 28, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: spacing.xs },
+  title: { fontSize: 28, fontWeight: 400, color: colors.text, textAlign: 'center', marginBottom: spacing.xs },
   subtitle: { fontSize: 16, color: colors.textMuted, textAlign: 'center', marginBottom: spacing.xl },
   input: {
     backgroundColor: colors.surface,
@@ -93,5 +93,5 @@ const styles = StyleSheet.create({
     alignItems: 'center', marginTop: spacing.sm,
   },
   buttonDisabled: { opacity: 0.7 },
-  buttonText: { color: 'white', fontSize: 16, fontWeight: '600' },
+  buttonText: { color: 'white', fontSize: 16, fontWeight: 400 },
 })

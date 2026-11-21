@@ -68,7 +68,7 @@ export default function ProductDetailClient({
             onClick={() => router.push(`/${locale}/shop`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 700 }}>{product.title}</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.1rem', fontWeight: 400 }}>{product.title}</h1>
         </div>
 
         <div style={{ aspectRatio: '1', background: 'var(--surface)', borderRadius: '0.75rem', overflow: 'hidden', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '5rem' }}>
@@ -86,7 +86,7 @@ export default function ProductDetailClient({
           {product.description && (
             <p style={{ color: 'var(--text)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1rem' }}>{product.description}</p>
           )}
-          <p style={{ color: 'var(--primary)', fontSize: '1.5rem', fontWeight: 700 }}>
+          <p style={{ color: 'var(--accent)', fontSize: '1.5rem', fontWeight: 400 }}>
             €{(product.priceCents / 100).toFixed(2)}
           </p>
           {product.stock !== null && product.stock <= 5 && product.stock > 0 && (
@@ -111,7 +111,7 @@ export default function ProductDetailClient({
               >+</button>
             </div>
           </div>
-          {error && <p style={{ color: 'var(--primary)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>{error}</p>}
+          {error && <p style={{ color: 'var(--error)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>{error}</p>}
           <button
             onClick={() => void handleBuy()}
             disabled={loading}

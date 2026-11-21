@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useMemo, useState } from 'react'
@@ -42,11 +43,11 @@ export function Navbar({ locale, accountType = null }: NavbarProps) {
   )
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[rgba(11,7,8,0.85)] backdrop-blur-lg">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[rgba(15,10,12,0.85)]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-        <Link href={{ pathname: localePath }} className="flex items-center gap-3 text-lg font-semibold text-[var(--text)]">
-          <span className="text-2xl">🍍</span>
-          <span>THE PLAYROOM</span>
+        <Link href={{ pathname: localePath }} className="flex items-center gap-3 text-lg text-[var(--text)]" aria-label="The Playroom">
+          <Image src="/brand/playroom-symbol.svg" alt="" width={36} height={36} className="h-9 w-9" priority unoptimized />
+          <span>The Playroom</span>
         </Link>
         <div className="hidden items-center gap-3 md:flex">
           <nav className="flex items-center gap-3">

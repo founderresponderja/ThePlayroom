@@ -58,7 +58,7 @@ export default function ReportsQueue({ initialReports }: { initialReports: Repor
         <div key={report.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
             <div>
-              <div style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.25rem' }}>{report.reason}</div>
+              <div style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.25rem' }}>{report.reason}</div>
               <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                 Reporter: {report.reporterName ?? 'Utilizador removido'} • Target: {report.targetName ?? 'Utilizador removido'} • Tipo: {report.targetType}
               </div>

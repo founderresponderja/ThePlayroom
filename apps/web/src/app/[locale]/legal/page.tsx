@@ -11,7 +11,7 @@ export default function LegalIndexPage({ params }: { params: { locale: string } 
 
   return (
     <div>
-      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+      <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400, marginBottom: '0.5rem' }}>
         Documentos Legais
       </h1>
       <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '2rem' }}>

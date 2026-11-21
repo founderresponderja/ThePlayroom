@@ -149,7 +149,7 @@ export default function PhotoUploader({ photos, onUploadComplete, onDelete, onSe
         }}
       />
 
-      {error && <p style={{ color: 'var(--primary)', fontSize: '0.85rem', marginTop: '0.5rem' }}>{error}</p>}
+      {error && <p style={{ color: 'var(--error)', fontSize: '0.85rem', marginTop: '0.5rem' }}>{error}</p>}
       <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '0.5rem' }}>
         Máximo 10 fotos · JPEG, PNG ou WebP · Até 10MB cada
       </p>

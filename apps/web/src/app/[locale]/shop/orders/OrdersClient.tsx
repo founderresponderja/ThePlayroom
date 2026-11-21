@@ -18,9 +18,9 @@ type Order = {
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   pending: { label: 'Pendente', color: '#fbbf24' },
-  paid: { label: '✅ Pago', color: '#4ade80' },
+  paid: { label: '✅ Pago', color: '#5FCB8A' },
   shipped: { label: '📦 Enviado', color: '#60a5fa' },
-  delivered: { label: '✅ Entregue', color: '#4ade80' },
+  delivered: { label: '✅ Entregue', color: '#5FCB8A' },
   refunded: { label: '↩️ Reembolsado', color: '#a78bfa' },
   cancelled: { label: '❌ Cancelado', color: '#f87171' },
 }
@@ -44,12 +44,12 @@ export default function OrdersClient({
             onClick={() => router.push(`/${locale}/shop`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>📦 As minhas encomendas</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>📦 As minhas encomendas</h1>
         </div>
 
         {success && (
           <div style={{ background: '#14532d', border: '1px solid #16a34a', borderRadius: '0.75rem', padding: '1rem', marginBottom: '1.5rem' }}>
-            <p style={{ color: '#4ade80' }}>✅ Pagamento efectuado com sucesso! A tua encomenda está a ser processada.</p>
+            <p style={{ color: '#5FCB8A' }}>✅ Pagamento efectuado com sucesso! A tua encomenda está a ser processada.</p>
           </div>
         )}
 
@@ -77,12 +77,12 @@ export default function OrdersClient({
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
                   <div>
-                    <p style={{ color: 'var(--text)', fontWeight: 600 }}>Encomenda #{order.id}</p>
+                    <p style={{ color: 'var(--text)', fontWeight: 400 }}>Encomenda #{order.id}</p>
                     <p style={{ color: statusInfo?.color ?? 'var(--text-muted)', fontSize: '0.85rem' }}>
                       {statusInfo?.label ?? order.status}
                     </p>
                   </div>
-                  <p style={{ color: 'var(--primary)', fontWeight: 700 }}>
+                  <p style={{ color: 'var(--accent)', fontWeight: 400 }}>
                     €{(order.totalCents / 100).toFixed(2)}
                   </p>
                 </div>

@@ -28,7 +28,7 @@ export default function ConversationsList({
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>💬 Mensagens</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>💬 Mensagens</h1>
         </div>
 
         {conversations.length === 0 && (
@@ -74,7 +74,7 @@ export default function ConversationsList({
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <p style={{ color: 'var(--text)', fontWeight: 600 }}>{conv.otherUser.displayName}</p>
+                  <p style={{ color: 'var(--text)', fontWeight: 400 }}>{conv.otherUser.displayName}</p>
                   {conv.otherUser.verificationLevel !== 'none' && (
                     <span style={{ fontSize: '0.75rem' }}>✅</span>
                   )}

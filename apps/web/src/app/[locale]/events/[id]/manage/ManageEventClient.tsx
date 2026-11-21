@@ -56,7 +56,7 @@ export default function ManageEventClient({
           >
             ←
           </button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>Gestão de Reservas</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>Gestão de Reservas</h1>
         </div>
 
         <div
@@ -69,7 +69,7 @@ export default function ManageEventClient({
           }}
         >
           <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Evento</p>
-          <p style={{ color: 'var(--text)', fontWeight: 600 }}>{event.title}</p>
+          <p style={{ color: 'var(--text)', fontWeight: 400 }}>{event.title}</p>
         </div>
 
         {error && (
@@ -104,7 +104,7 @@ export default function ManageEventClient({
                 }}
               >
                 <div>
-                  <p style={{ color: 'var(--text)', fontWeight: 600 }}>{reservation.displayName}</p>
+                  <p style={{ color: 'var(--text)', fontWeight: 400 }}>{reservation.displayName}</p>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>
                     Reserva #{reservation.id} · Prioridade {reservation.priorityScore}
                   </p>

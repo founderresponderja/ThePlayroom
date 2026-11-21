@@ -89,7 +89,7 @@ export default function ProfileEditor({
             onClick={() => router.push(`/${locale}/profile`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>Editar perfil</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>Editar perfil</h1>
         </div>
 
         {/* Photos */}

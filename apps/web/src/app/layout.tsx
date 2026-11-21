@@ -9,10 +9,10 @@ export const metadata: Metadata = {
   description: 'Privacy-first lifestyle matchmaking for the consensual non-monogamy community.',
   icons: {
     icon: [
-      { url: '/brand/pineapple-app-icon.png?v=20260709b', type: 'image/png' },
+      { url: '/brand/pineapple-app-icon.png?v=20261121', type: 'image/png' },
     ],
-    apple: [{ url: '/brand/pineapple-app-icon.png?v=20260709b' }],
-    shortcut: ['/brand/pineapple-app-icon.png?v=20260709b'],
+    apple: [{ url: '/brand/pineapple-app-icon.png?v=20261121' }],
+    shortcut: ['/brand/pineapple-app-icon.png?v=20261121'],
   },
 }
 

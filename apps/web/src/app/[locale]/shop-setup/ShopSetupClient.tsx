@@ -47,12 +47,12 @@ export default function ShopSetupClient({
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>🛍️ Configurar Sex Shop</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>🛍️ Configurar Sex Shop</h1>
         </div>
 
         {success && (
           <div style={{ background: '#14532d', border: '1px solid #16a34a', borderRadius: '0.75rem', padding: '1rem', marginBottom: '1.5rem' }}>
-            <p style={{ color: '#4ade80', fontSize: '0.9rem' }}>✅ Onboarding concluído! A tua loja está a ser activada.</p>
+            <p style={{ color: '#5FCB8A', fontSize: '0.9rem' }}>✅ Onboarding concluído! A tua loja está a ser activada.</p>
           </div>
         )}
 
@@ -83,7 +83,7 @@ export default function ShopSetupClient({
           </div>
         ) : shop.payoutsEnabled ? (
           <div style={{ background: 'var(--surface)', border: '1px solid #16a34a', borderRadius: '0.75rem', padding: '1.5rem' }}>
-            <p style={{ color: '#4ade80', fontWeight: 600, marginBottom: '0.5rem' }}>✅ Loja activa</p>
+            <p style={{ color: '#5FCB8A', fontWeight: 400, marginBottom: '0.5rem' }}>✅ Loja activa</p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
               A tua loja está configurada e podes receber pagamentos.
             </p>
@@ -107,7 +107,7 @@ export default function ShopSetupClient({
           </div>
         ) : (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.5rem' }}>
-            <p style={{ color: '#fbbf24', fontWeight: 600, marginBottom: '0.5rem' }}>⏳ A aguardar activação</p>
+            <p style={{ color: '#fbbf24', fontWeight: 400, marginBottom: '0.5rem' }}>⏳ A aguardar activação</p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
               O Stripe está a verificar os teus dados. Podes continuar o processo se ficou incompleto.
             </p>

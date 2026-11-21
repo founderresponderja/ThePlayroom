@@ -18,10 +18,10 @@ export const metadata = {
   description: 'Matchmaking privado para o lifestyle.',
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg?v=20261121', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=20261121', sizes: 'any' },
     ],
-    apple: '/favicon.svg',
+    apple: '/brand/pineapple-app-icon.png?v=20261121',
   },
   manifest: '/manifest.json',
 }

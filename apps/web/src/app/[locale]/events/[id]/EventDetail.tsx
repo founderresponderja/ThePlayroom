@@ -79,7 +79,7 @@ export default function EventDetail({
 
   const statusLabels: Record<string, { label: string; color: string }> = {
     requested: { label: 'Aguarda aprovação',   color: '#fbbf24' },
-    accepted:  { label: '✅ Aceite',            color: '#4ade80' },
+    accepted:  { label: '✅ Aceite',            color: '#5FCB8A' },
     declined:  { label: '❌ Recusado',          color: '#f87171' },
     waitlist:  { label: '⏳ Lista de espera',   color: '#a78bfa' },
   }
@@ -103,12 +103,12 @@ export default function EventDetail({
             onClick={() => router.push(`/${locale}/events`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>Detalhe do evento</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>Detalhe do evento</h1>
         </div>
 
         {/* Event card */}
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '1rem', padding: '1.5rem', marginBottom: '1rem' }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>{event.title}</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400, marginBottom: '0.5rem' }}>{event.title}</h2>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>📅 Início: {formatDate(event.startsAt)}</p>
@@ -130,10 +130,10 @@ export default function EventDetail({
 
           {/* Location */}
           <div style={{ background: 'var(--surface-2)', borderRadius: '0.5rem', padding: '1rem', marginBottom: '1rem' }}>
-            <p style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.25rem' }}>📍 Localização</p>
+            <p style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.25rem' }}>📍 Localização</p>
             {locationRevealed ? (
               <div>
-                <p style={{ color: '#4ade80', fontSize: '0.85rem', marginBottom: '0.5rem' }}>✅ Localização revelada após reserva aceite</p>
+                <p style={{ color: '#5FCB8A', fontSize: '0.85rem', marginBottom: '0.5rem' }}>✅ Localização revelada após reserva aceite</p>
                 {club && <p style={{ color: 'var(--text)', fontSize: '0.85rem' }}>{club.name} — {club.address}</p>}
                 {event.customAddress && <p style={{ color: 'var(--text)', fontSize: '0.85rem' }}>{event.customAddress}</p>}
               </div>
@@ -147,7 +147,7 @@ export default function EventDetail({
           {/* Club info */}
           {club && (
             <div style={{ background: 'var(--surface-2)', borderRadius: '0.5rem', padding: '1rem', marginBottom: '1rem' }}>
-              <p style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.25rem' }}>🏛️ {club.name}</p>
+              <p style={{ color: 'var(--text)', fontWeight: 400, marginBottom: '0.25rem' }}>🏛️ {club.name}</p>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Área aproximada: ver no mapa</p>
             </div>
           )}
@@ -156,14 +156,14 @@ export default function EventDetail({
         {/* VIP priority badge */}
         {isVip && !reservation && (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--primary)', borderRadius: '0.75rem', padding: '0.75rem 1rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ color: 'var(--primary)', fontSize: '0.85rem' }}>⭐ Como membro VIP, a tua reserva tem prioridade.</span>
+            <span style={{ color: 'var(--accent)', fontSize: '0.85rem' }}>⭐ Como membro VIP, a tua reserva tem prioridade.</span>
           </div>
         )}
 
         {/* Reservation status */}
         {reservation && reservationStatus && (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1rem', marginBottom: '1rem', textAlign: 'center' }}>
-            <p style={{ color: reservationStatus.color, fontWeight: 600 }}>{reservationStatus.label}</p>
+            <p style={{ color: reservationStatus.color, fontWeight: 400 }}>{reservationStatus.label}</p>
             {reservation.status === 'waitlist' && (
               <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.25rem' }}>Estás na lista de espera. Serás notificado se houver vaga.</p>
             )}
@@ -172,7 +172,7 @@ export default function EventDetail({
 
         {/* Error */}
         {error && (
-          <p style={{ color: 'var(--primary)', textAlign: 'center', marginBottom: '1rem', fontSize: '0.85rem' }}>{error}</p>
+          <p style={{ color: 'var(--error)', textAlign: 'center', marginBottom: '1rem', fontSize: '0.85rem' }}>{error}</p>
         )}
 
         {/* Reserve CTA */}
@@ -203,7 +203,7 @@ export default function EventDetail({
               border: '1px solid var(--border)',
               background: 'var(--surface)',
               color: 'var(--text)',
-              fontWeight: 600,
+              fontWeight: 400,
               cursor: 'pointer',
             }}
           >

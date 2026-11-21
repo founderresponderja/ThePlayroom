@@ -148,7 +148,7 @@ export default function UsersAdminTable({
                       background: user.adminRole === 'super_admin' ? '#7c3aed' : user.adminRole === 'admin' ? '#0369a1' : 'var(--surface-2)',
                       color: user.adminRole === 'none' ? 'var(--text-muted)' : '#fff',
                       fontSize: '0.75rem',
-                      fontWeight: 600,
+                      fontWeight: 400,
                     }}>
                       {user.adminRole}
                     </span>

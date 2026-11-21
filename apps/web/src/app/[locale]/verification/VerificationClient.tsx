@@ -16,7 +16,7 @@ type Props = {
 
 const LEVEL_INFO = {
   none: { label: 'Não verificado', badge: '○', color: 'var(--text-muted)' },
-  photo: { label: 'Verificado por foto', badge: '✅', color: '#4ade80' },
+  photo: { label: 'Verificado por foto', badge: '✅', color: '#5FCB8A' },
   video: { label: 'Verificado por vídeo', badge: '🎥', color: '#60a5fa' },
   social: { label: 'Verificado por rede social', badge: '🔗', color: '#a78bfa' },
 }
@@ -76,14 +76,14 @@ export default function VerificationClient({ currentLevel, verifications, locale
             onClick={() => router.push(`/${locale}/profile`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 700 }}>✅ Verificação</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.25rem', fontWeight: 400 }}>✅ Verificação</h1>
         </div>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.25rem', marginBottom: '1.5rem' }}>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '0.25rem' }}>Nível actual</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{ fontSize: '1.5rem' }}>{levelInfo.badge}</span>
-            <span style={{ color: levelInfo.color, fontWeight: 600 }}>{levelInfo.label}</span>
+            <span style={{ color: levelInfo.color, fontWeight: 400 }}>{levelInfo.label}</span>
           </div>
         </div>
 
@@ -93,14 +93,14 @@ export default function VerificationClient({ currentLevel, verifications, locale
           </p>
         </div>
 
-        <div style={{ background: 'var(--surface)', border: `1px solid ${currentLevel !== 'none' ? '#4ade80' : 'var(--border)'}`, borderRadius: '0.75rem', padding: '1.25rem', marginBottom: '1rem' }}>
+        <div style={{ background: 'var(--surface)', border: `1px solid ${currentLevel !== 'none' ? '#5FCB8A' : 'var(--border)'}`, borderRadius: '0.75rem', padding: '1.25rem', marginBottom: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
             <div>
-              <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 600 }}>✅ Nível 1 — Verificação por foto</h2>
+              <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400 }}>✅ Nível 1 — Verificação por foto</h2>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.25rem' }}>Tira uma selfie com um gesto específico para confirmar que és real.</p>
             </div>
             {currentLevel !== 'none' && (
-              <span style={{ color: '#4ade80', fontSize: '0.8rem', fontWeight: 600, flexShrink: 0, marginLeft: '1rem' }}>Completo</span>
+              <span style={{ color: '#5FCB8A', fontSize: '0.8rem', fontWeight: 400, flexShrink: 0, marginLeft: '1rem' }}>Completo</span>
             )}
           </div>
 
@@ -112,12 +112,12 @@ export default function VerificationClient({ currentLevel, verifications, locale
 
           {submitted && (
             <div style={{ background: 'var(--surface-2)', borderRadius: '0.5rem', padding: '0.75rem', marginBottom: '0.75rem' }}>
-              <p style={{ color: '#4ade80', fontSize: '0.85rem' }}>✅ Selfie enviada! Em análise.</p>
+              <p style={{ color: '#5FCB8A', fontSize: '0.85rem' }}>✅ Selfie enviada! Em análise.</p>
             </div>
           )}
 
           {error && (
-            <p style={{ color: 'var(--primary)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>{error}</p>
+            <p style={{ color: 'var(--error)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>{error}</p>
           )}
 
           {currentLevel === 'none' && !photoVerification && !submitted && (
@@ -151,21 +151,21 @@ export default function VerificationClient({ currentLevel, verifications, locale
         </div>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.25rem', marginBottom: '1rem', opacity: currentLevel === 'none' ? 0.5 : 1 }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem' }}>🎥 Nível 2 — Verificação por vídeo (opcional)</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.25rem' }}>🎥 Nível 2 — Verificação por vídeo (opcional)</h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '0.75rem' }}>Grava um vídeo curto de 5 segundos do teu rosto. Aumenta significativamente a confiança no teu perfil.</p>
           {currentLevel === 'none' ? (
             <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>🔒 Requer verificação por foto primeiro.</p>
           ) : videoVerification?.status === 'pending' ? (
             <p style={{ color: '#fbbf24', fontSize: '0.85rem' }}>⏳ Em análise.</p>
           ) : currentLevel === 'video' ? (
-            <p style={{ color: '#4ade80', fontSize: '0.85rem' }}>✅ Verificação por vídeo completa.</p>
+            <p style={{ color: '#5FCB8A', fontSize: '0.85rem' }}>✅ Verificação por vídeo completa.</p>
           ) : (
             <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Em breve — contacta support@theplayroom.pt para solicitar verificação por vídeo.</p>
           )}
         </div>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1.25rem', opacity: currentLevel === 'none' ? 0.5 : 1 }}>
-          <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem' }}>🔗 Nível 3 — Rede social (opcional)</h2>
+          <h2 style={{ color: 'var(--text)', fontSize: '1rem', fontWeight: 400, marginBottom: '0.25rem' }}>🔗 Nível 3 — Rede social (opcional)</h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '0.75rem' }}>Liga uma rede social para um sinal de confiança adicional. Guardamos apenas o mínimo necessário.</p>
           {currentLevel === 'none' ? (
             <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>🔒 Requer verificação por foto primeiro.</p>
