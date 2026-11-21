@@ -235,6 +235,6 @@ describe('POST /api/feed/action', () => {
       { userAId: 1, userBId: 2, status: 'matched', algo: 'random' },
     ])
     expect(notifyUserMock).toHaveBeenCalledTimes(1)
-    expect(notifyUserMock).toHaveBeenCalledWith(2, expect.objectContaining({ title: '🍍 Novo match!' }))
+    expect(notifyUserMock).toHaveBeenCalledWith(2, expect.objectContaining({ title: 'Novo match' }))
   })
 })

@@ -17,7 +17,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: 'Feed', tabBarIcon: ({ color }) => <TabIcon emoji="🍍" color={color} /> }}
+        options={{ title: 'Feed', tabBarIcon: ({ color }) => <TabIcon emoji="🎭" color={color} /> }}
       />
       <Tabs.Screen
         name="matches"

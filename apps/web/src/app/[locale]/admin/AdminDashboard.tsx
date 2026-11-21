@@ -48,7 +48,7 @@ export default function AdminDashboard({
     { label: 'Novos (30 dias)', value: metrics.newUsers30d, icon: '✨' },
     { label: 'Membros VIP', value: metrics.vipUsers, icon: '💎' },
     { label: 'Taxa de conversão', value: `${metrics.conversionRate}%`, icon: '📈' },
-    { label: 'Matches mútuos', value: metrics.totalMatches, icon: '🍍' },
+    { label: 'Matches mútuos', value: metrics.totalMatches, icon: '🎭' },
     { label: 'Mensagens', value: metrics.totalMessages, icon: '💬' },
     { label: 'Eventos', value: metrics.totalEvents, icon: '📅' },
     { label: 'Reservas', value: metrics.totalReservations, icon: '🎟️' },
@@ -71,7 +71,7 @@ export default function AdminDashboard({
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       <div style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)', padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <span style={{ color: 'var(--text)', fontWeight: 400, fontSize: '1.1rem' }}>🍍 Admin</span>
+          <span style={{ color: 'var(--text)', fontWeight: 400, fontSize: '1.1rem' }}>Admin</span>
           <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px' }}>The Playroom</span>
         </div>
         <button

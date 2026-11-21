@@ -110,7 +110,7 @@ export default function OnboardingScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.inner}>
-        <Text style={styles.title}>🍍 Onboarding</Text>
+        <Text style={styles.title}>Onboarding</Text>
         <Text style={styles.subtitle}>Completa o teu perfil para começar</Text>
 
         <Text style={styles.label}>Tipo de conta</Text>

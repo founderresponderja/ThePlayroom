@@ -182,7 +182,7 @@ export default function EventDetail({
           className="btn-primary"
           style={{ width: '100%', padding: '0.875rem', fontSize: '1rem', opacity: loading || reservation ? 0.7 : 1 }}
         >
-          {loading ? 'A reservar...' : reservationActionLabel ? `🍍 ${reservationActionLabel}` : '🍍 Reservar lugar'}
+          {loading ? 'A reservar...' : reservationActionLabel ? `${reservationActionLabel}` : 'Reservar lugar'}
         </button>
 
         {reservation?.status === 'declined' && (

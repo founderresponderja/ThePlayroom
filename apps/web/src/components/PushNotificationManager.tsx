@@ -1,4 +1,5 @@
 'use client'
+import { BrandSymbol } from './BrandSymbol'
 
 import { useEffect, useState } from 'react'
 
@@ -68,7 +69,7 @@ export default function PushNotificationManager({ userId }: { userId: number }) 
       zIndex: 100, boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
       maxWidth: '400px', width: 'calc(100% - 2rem)',
     }}>
-      <span style={{ fontSize: '1.5rem' }}>🍍</span>
+      <BrandSymbol size={28} />
       <div style={{ flex: 1 }}>
         <p style={{ color: 'var(--text)', fontSize: '0.85rem', fontWeight: 400 }}>
           Activar notificações

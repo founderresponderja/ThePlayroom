@@ -2,11 +2,11 @@ import { useAuth } from '@clerk/expo'
 import { useState, useEffect, useCallback } from 'react'
 import {
   View, Text, FlatList, TouchableOpacity,
-  StyleSheet, SafeAreaView, ActivityIndicator,
-} from 'react-native'
+  StyleSheet, SafeAreaView, ActivityIndicator, Image } from 'react-native'
 import { useRouter } from 'expo-router'
 import { apiFetch } from '../../src/lib/api'
 import { colors, spacing, radius } from '../../src/constants/theme'
+import { BRAND_SYMBOL } from '../../src/constants/brand'
 
 type Event = {
   id: number
@@ -62,7 +62,7 @@ export default function EventsScreen() {
 
       {events.length === 0 ? (
         <View style={styles.center}>
-          <Text style={{ fontSize: 48, marginBottom: spacing.md }}>🍍</Text>
+          <Image source={BRAND_SYMBOL} style={{ width: 48, height: 48, marginBottom: spacing.md }} />
           <Text style={styles.empty}>Sem eventos disponíveis.</Text>
         </View>
       ) : (

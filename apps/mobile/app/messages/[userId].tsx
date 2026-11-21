@@ -2,11 +2,11 @@ import { useAuth } from '@clerk/expo'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   View, Text, TextInput, TouchableOpacity, FlatList,
-  StyleSheet, SafeAreaView, KeyboardAvoidingView, Platform, ActivityIndicator,
-} from 'react-native'
+  StyleSheet, SafeAreaView, KeyboardAvoidingView, Platform, ActivityIndicator, Image } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { apiFetch } from '../../src/lib/api'
 import { colors, spacing, radius } from '../../src/constants/theme'
+import { BRAND_SYMBOL } from '../../src/constants/brand'
 import {
   decryptMessage,
   encryptMessage,
@@ -202,7 +202,7 @@ export default function MessageThreadScreen() {
           onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
           ListEmptyComponent={
             <View style={styles.center}>
-              <Text style={{ fontSize: 32, marginBottom: spacing.sm }}>🍍</Text>
+              <Image source={BRAND_SYMBOL} style={{ width: 32, height: 32, marginBottom: spacing.sm }} />
               <Text style={{ color: colors.textMuted, textAlign: 'center' }}>
                 Início da conversa
               </Text>

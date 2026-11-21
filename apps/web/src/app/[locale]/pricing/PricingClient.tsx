@@ -71,7 +71,7 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
             onClick={() => router.push(`/${locale}/dashboard`)}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}
           >←</button>
-          <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400 }}>🍍 Planos</h1>
+          <h1 style={{ color: 'var(--text)', fontSize: '1.5rem', fontWeight: 400 }}>Planos</h1>
         </div>
 
         {/* Interval toggle */}
@@ -151,7 +151,7 @@ export default function PricingClient({ accountType, isVip, hasSubscription, loc
               className="btn-primary"
               style={{ width: '100%', padding: '0.875rem', opacity: loading || !accountType ? 0.7 : 1 }}
             >
-              {loading ? 'A redirigir...' : !accountType ? 'Faz login para continuar' : 'Upgradar para VIP 🍍'}
+              {loading ? 'A redirigir...' : !accountType ? 'Faz login para continuar' : 'Upgradar para VIP'}
             </button>
           )}
         </div>

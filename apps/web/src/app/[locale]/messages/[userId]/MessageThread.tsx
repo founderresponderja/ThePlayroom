@@ -196,7 +196,7 @@ export default function MessageThread({
       <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         {messages.length === 0 && (
           <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-            <p>🍍 Início da conversa</p>
+            <p>Início da conversa</p>
             <p style={{ marginTop: '0.5rem' }}>As mensagens são encriptadas ponta-a-ponta.</p>
           </div>
         )}

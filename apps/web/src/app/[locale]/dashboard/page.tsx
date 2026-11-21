@@ -106,7 +106,7 @@ export default async function DashboardPage({
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', padding: '2rem' }}>
-      <h1 style={{ color: 'var(--text)' }}>🍍 Dashboard</h1>
+      <h1 style={{ color: 'var(--text)' }}>Dashboard</h1>
       <p style={{ color: 'var(--text-muted)' }}>Resumo da tua conta e atalhos rápidos.</p>
 
       <div

@@ -1,4 +1,5 @@
 'use client'
+import { BrandSymbol } from '../../../components/BrandSymbol'
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { buildActionFailureState, buildActionSuccessState, buildFeedLoadState, type FeedLoadErrorKind } from '@/lib/feed-client-state'
@@ -109,7 +110,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
   if (mutualMatch) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>
-        <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🍍</div>
+        <div style={{ marginBottom: '1rem' }}><BrandSymbol size={64} /></div>
         <h1 style={{ color: 'var(--accent)', fontSize: '2rem', marginBottom: '0.5rem' }}>É um match!</h1>
         <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Tu e {mutualMatch.displayName} gostaram um do outro.</p>
         {mutualMatch.primaryPhoto && (
@@ -132,7 +133,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
   if (limitReached) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🍍</div>
+        <div style={{ marginBottom: '1rem' }}><BrandSymbol size={48} /></div>
         <h2 style={{ color: 'var(--text)', marginBottom: '0.5rem' }}>Limite diário atingido</h2>
         <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>
           O plano gratuito permite 5 matches por dia.<br />
@@ -153,7 +154,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
   if (loading) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <p style={{ color: 'var(--text-muted)' }}>A carregar perfis... 🍍</p>
+        <p style={{ color: 'var(--text-muted)' }}>A carregar perfis...</p>
       </div>
     )
   }
@@ -174,7 +175,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
   if (!currentCandidate) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🍍</div>
+        <div style={{ marginBottom: '1rem' }}><BrandSymbol size={48} /></div>
         <h2 style={{ color: 'var(--text)', marginBottom: '0.5rem' }}>Viste tudo por agora</h2>
         <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Volta mais tarde para ver novos perfis.</p>
         <button onClick={() => void loadFeed()} className="btn-primary" style={{ padding: '0.875rem 1.5rem' }}>Actualizar</button>
@@ -192,7 +193,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 1.5rem', borderBottom: '1px solid var(--border)' }}>
         <button onClick={() => router.push(`/${locale}/dashboard`)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}>←</button>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ color: 'var(--text)', fontWeight: 400 }}>🍍 Feed</span>
+          <span style={{ color: 'var(--text)', fontWeight: 400 }}>Feed</span>
           {isVip && <span style={{ background: 'var(--primary)', color: 'white', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '999px' }}>VIP</span>}
         </div>
         <button onClick={() => router.push(`/${locale}/matches`)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.25rem' }}>💬</button>
@@ -205,7 +206,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={currentPhoto} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '4rem' }}>🍍</div>
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BrandSymbol size={64} /></div>
           )}
 
           {cardPhotos.length > 1 && (
@@ -241,7 +242,7 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
                   borderRadius: '999px',
                   fontWeight: 400,
                 }}>
-                  🍍 {currentCandidate.compatibilityScore}% compatível
+                  {currentCandidate.compatibilityScore}% compatível
                 </span>
               )}
             </div>
@@ -287,9 +288,10 @@ export default function FeedClient({ isVip }: { isVip: boolean }) {
           >✕</button>
           <button
             onClick={() => void handleAction('like')}
+            aria-label="Gosto"
             disabled={actionLoading}
-            style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'var(--primary)', border: 'none', fontSize: '2rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: actionLoading ? 0.5 : 1, boxShadow: '0 4px 20px rgba(255, 31, 61, 0.4)' }}
-          >🍍</button>
+            style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'var(--primary)', border: 'none', fontSize: '2rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: actionLoading ? 0.5 : 1, boxShadow: 'none' }}
+          ><BrandSymbol size={44} variant="light" /></button>
         </div>
       </div>
     </div>

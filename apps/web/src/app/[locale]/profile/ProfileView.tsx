@@ -1,4 +1,5 @@
 'use client'
+import { BrandSymbol } from '../../../components/BrandSymbol'
 import { useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { archetypes } from '@/data/kink-test-questions'
@@ -77,9 +78,7 @@ export default function ProfileView({
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : (
-          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '4rem' }}>
-            🍍
-          </div>
+          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BrandSymbol size={64} /></div>
         )}
 
         {/* Navigation arrows + dot indicators */}
@@ -189,7 +188,7 @@ export default function ProfileView({
         )}
         {!archetype && (
           <button onClick={() => router.push(`/${locale}/kink-test`)} className="btn-primary" style={{ width: '100%', padding: '0.875rem' }}>
-            🍍 Fazer o Kink Test
+            Fazer o Kink Test
           </button>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { BrandSymbol } from '../../components/BrandSymbol'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
@@ -30,7 +31,7 @@ export default function Page({ params }: PageProps) {
 
   const steps = [
     { icon: '👤', title: how('step1Title'), desc: how('step1Desc') },
-    { icon: '🍍', title: how('step2Title'), desc: how('step2Desc') },
+    { icon: '🎭', title: how('step2Title'), desc: how('step2Desc') },
     { icon: '💫', title: how('step3Title'), desc: how('step3Desc') },
     { icon: '📍', title: how('step4Title'), desc: how('step4Desc') },
   ]
@@ -188,7 +189,7 @@ export default function Page({ params }: PageProps) {
               ))}
             </div>
             <div className="absolute bottom-6 right-6 rounded-3xl bg-[var(--primary)]/10 p-4 text-sm text-[var(--text)] shadow-lg">
-              Your archetype: The Adventurer 🍍
+              Your archetype: The Adventurer
             </div>
           </div>
         </div>
@@ -285,7 +286,7 @@ export default function Page({ params }: PageProps) {
       <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-16">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-5">
           <div>
-            <p className="text-2xl">🍍 THE PLAYROOM</p>
+            <p className="flex items-center gap-3 text-2xl"><BrandSymbol size={40} /> The Playroom</p>
             <p className="mt-4 text-[var(--text-muted)]">Privacy-first lifestyle matchmaking for the scene.</p>
           </div>
           <div>

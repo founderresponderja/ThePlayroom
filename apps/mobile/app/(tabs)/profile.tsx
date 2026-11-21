@@ -2,10 +2,10 @@ import { useAuth } from '@clerk/expo'
 import { useState, useEffect, useCallback } from 'react'
 import {
   View, Text, TouchableOpacity, TextInput,
-  StyleSheet, ScrollView, SafeAreaView, ActivityIndicator,
-} from 'react-native'
+  StyleSheet, ScrollView, SafeAreaView, ActivityIndicator, Image } from 'react-native'
 import { apiFetch } from '../../src/lib/api'
 import { colors, spacing, radius } from '../../src/constants/theme'
+import { BRAND_SYMBOL } from '../../src/constants/brand'
 
 type UserProfile = {
   id: number
@@ -136,7 +136,7 @@ export default function ProfileScreen() {
 
         <View style={styles.card}>
           <View style={styles.avatarPlaceholder}>
-            <Text style={{ fontSize: 48 }}>🍍</Text>
+            <Image source={BRAND_SYMBOL} style={{ width: 48, height: 48 }} />
           </View>
           <Text style={styles.name}>{user?.displayName ?? 'Sem nome'}</Text>
           <Text style={styles.accountType}>{user?.accountType ?? ''}</Text>

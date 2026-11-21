@@ -59,7 +59,7 @@ export default function VerificationQueue({
 
       {items.length === 0 && (
         <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
-          <p>🍍 Sem verificações pendentes.</p>
+          <p>Sem verificações pendentes.</p>
         </div>
       )}
 

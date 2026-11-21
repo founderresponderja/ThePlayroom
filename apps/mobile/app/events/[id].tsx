@@ -126,7 +126,7 @@ export default function EventDetailScreen() {
               disabled={reserving}
             >
               <Text style={styles.reserveText}>
-                {reserving ? 'A reservar...' : '🍍 Reservar lugar'}
+                {reserving ? 'A reservar...' : 'Reservar lugar'}
               </Text>
             </TouchableOpacity>
           </>

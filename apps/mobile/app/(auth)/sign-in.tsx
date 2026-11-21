@@ -2,9 +2,9 @@ import { useSignIn } from '@clerk/expo/legacy'
 import { useState } from 'react'
 import {
   View, Text, TextInput, TouchableOpacity,
-  StyleSheet, KeyboardAvoidingView, Platform, ActivityIndicator,
-} from 'react-native'
+  StyleSheet, KeyboardAvoidingView, Platform, ActivityIndicator, Image } from 'react-native'
 import { colors, spacing, radius } from '../../src/constants/theme'
+import { BRAND_SYMBOL } from '../../src/constants/brand'
 
 export default function SignInScreen() {
   const { signIn, setActive, isLoaded } = useSignIn()
@@ -36,7 +36,7 @@ export default function SignInScreen() {
       style={styles.container}
     >
       <View style={styles.inner}>
-        <Text style={styles.logo}>🍍</Text>
+        <Image source={BRAND_SYMBOL} style={{ width: 88, height: 88, alignSelf: 'center', marginBottom: spacing.md }} />
         <Text style={styles.title}>The Playroom</Text>
         <Text style={styles.subtitle}>Entra na tua conta</Text>
 

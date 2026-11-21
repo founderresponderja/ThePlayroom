@@ -247,7 +247,7 @@ export default function KinkTest() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)', padding: '2rem 1rem' }}>
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>
         <div style={{ marginBottom: '2rem' }}>
-          <h1 style={{ color: 'var(--text)', marginBottom: '0.5rem' }}>The Kink Test 🍍</h1>
+          <h1 style={{ color: 'var(--text)', marginBottom: '0.5rem' }}>The Kink Test</h1>
           {coupleMode && (
             <p style={{ color: 'var(--accent)', marginBottom: '0.5rem', fontWeight: 400 }}>
               Casal: responder individualmente (Membro {memberIndex + 1}/2)

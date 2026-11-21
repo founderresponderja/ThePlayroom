@@ -1,4 +1,5 @@
 'use client'
+import { BrandSymbol } from '../../../components/BrandSymbol'
 import { useRouter } from 'next/navigation'
 
 type Conversation = {
@@ -33,7 +34,7 @@ export default function ConversationsList({
 
         {conversations.length === 0 && (
           <div style={{ textAlign: 'center', padding: '3rem 0' }}>
-            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🍍</div>
+            <div style={{ marginBottom: '1rem' }}><BrandSymbol size={48} /></div>
             <p style={{ color: 'var(--text-muted)' }}>Ainda não tens conversas.</p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '0.5rem' }}>
               Faz match com alguém para começar a conversar.
@@ -68,9 +69,7 @@ export default function ConversationsList({
                   style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
                 />
               ) : (
-                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>
-                  🍍
-                </div>
+                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><BrandSymbol size={24} /></div>
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

@@ -7,6 +7,7 @@ import {
 import { useRouter } from 'expo-router'
 import { apiFetch } from '../../src/lib/api'
 import { colors, spacing, radius } from '../../src/constants/theme'
+import { BRAND_SYMBOL } from '../../src/constants/brand'
 
 type Match = {
   matchId: string
@@ -54,7 +55,7 @@ export default function MatchesScreen() {
 
       {matches.length === 0 ? (
         <View style={styles.center}>
-          <Text style={{ fontSize: 48, marginBottom: spacing.md }}>🍍</Text>
+          <Image source={BRAND_SYMBOL} style={{ width: 48, height: 48, marginBottom: spacing.md }} />
           <Text style={styles.empty}>Ainda não tens matches.</Text>
           <Text style={[styles.empty, { fontSize: 14 }]}>Vai ao feed e dá likes!</Text>
         </View>
@@ -73,7 +74,7 @@ export default function MatchesScreen() {
                 <Image source={{ uri: item.user.primaryPhoto }} style={styles.avatar} />
               ) : (
                 <View style={[styles.avatar, styles.avatarPlaceholder]}>
-                  <Text style={{ fontSize: 24 }}>🍍</Text>
+                  <Image source={BRAND_SYMBOL} style={{ width: 24, height: 24 }} />
                 </View>
               )}
               <View style={{ flex: 1 }}>

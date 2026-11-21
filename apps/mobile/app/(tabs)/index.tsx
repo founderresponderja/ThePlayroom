@@ -6,6 +6,7 @@ import {
 } from 'react-native'
 import { apiFetch } from '../../src/lib/api'
 import { colors, spacing, radius } from '../../src/constants/theme'
+import { BRAND_SYMBOL } from '../../src/constants/brand'
 
 const { height } = Dimensions.get('window')
 
@@ -77,7 +78,7 @@ export default function FeedScreen() {
   if (mutualMatch) {
     return (
       <SafeAreaView style={[styles.container, styles.center]}>
-        <Text style={{ fontSize: 48, marginBottom: spacing.md }}>🍍</Text>
+        <Image source={BRAND_SYMBOL} style={{ width: 48, height: 48, marginBottom: spacing.md }} />
         <Text style={[styles.title, { color: colors.primary }]}>É um match!</Text>
         <Text style={[styles.subtitle, { marginBottom: spacing.xl }]}>Tu e {mutualMatch.displayName} gostaram um do outro</Text>
         {mutualMatch.primaryPhoto && (
@@ -109,7 +110,7 @@ export default function FeedScreen() {
   if (!current) {
     return (
       <SafeAreaView style={[styles.container, styles.center]}>
-        <Text style={{ fontSize: 48, marginBottom: spacing.md }}>🍍</Text>
+        <Image source={BRAND_SYMBOL} style={{ width: 48, height: 48, marginBottom: spacing.md }} />
         <Text style={styles.title}>Viste tudo por agora</Text>
         <TouchableOpacity style={[styles.button, { marginTop: spacing.lg }]} onPress={() => void loadFeed()}>
           <Text style={styles.buttonText}>Actualizar</Text>
@@ -121,7 +122,7 @@ export default function FeedScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>🍍 Feed</Text>
+        <Text style={styles.headerTitle}>Feed</Text>
         <Text style={styles.counter}>{index + 1}/{candidates.length}</Text>
       </View>
 
@@ -130,7 +131,7 @@ export default function FeedScreen() {
           <Image source={{ uri: current.primaryPhoto }} style={styles.photo} />
         ) : (
           <View style={[styles.photo, styles.photoPlaceholder]}>
-            <Text style={{ fontSize: 64 }}>🍍</Text>
+            <Image source={BRAND_SYMBOL} style={{ width: 64, height: 64 }} />
           </View>
         )}
 
@@ -165,7 +166,7 @@ export default function FeedScreen() {
           onPress={() => void handleAction('like')}
           disabled={actionLoading}
         >
-          <Text style={{ fontSize: 32 }}>🍍</Text>
+          <Image source={BRAND_SYMBOL} style={{ width: 32, height: 32 }} />
         </TouchableOpacity>
       </View>
     </SafeAreaView>

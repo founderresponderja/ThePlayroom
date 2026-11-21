@@ -1,4 +1,5 @@
 'use client'
+import { BrandSymbol } from '../../../components/BrandSymbol'
 import { useRouter } from 'next/navigation'
 
 type Event = {
@@ -48,7 +49,7 @@ export default function EventsList({ events, userReservationEventIds, isVip, loc
 
         {events.length === 0 && (
           <div style={{ textAlign: 'center', padding: '3rem 0' }}>
-            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🍍</div>
+            <div style={{ marginBottom: '1rem' }}><BrandSymbol size={48} /></div>
             <p style={{ color: 'var(--text-muted)' }}>Sem eventos disponíveis de momento.</p>
           </div>
         )}

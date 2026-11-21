@@ -100,7 +100,7 @@ export async function POST(req: Request) {
 
   if (result.isMutualMatch) {
     await notifyUser(Number(targetUserId), {
-      title: '🍍 Novo match!',
+      title: 'Novo match',
       body: 'Tens um novo match no The Playroom',
       url: '/pt/matches',
     })
