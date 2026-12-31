@@ -4,7 +4,8 @@ import { db, photos, profiles, eq, and } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ProfileEditor from './ProfileEditor'
 
-export default async function ProfileEditPage({ params }: { params: { locale: string } }) {
+export default async function ProfileEditPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

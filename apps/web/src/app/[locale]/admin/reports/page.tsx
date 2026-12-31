@@ -15,7 +15,8 @@ type PendingReportRow = {
 
 export const dynamic = 'force-dynamic'
 
-export default async function AdminReportsPage({ params }: { params: { locale: string } }) {
+export default async function AdminReportsPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const admin = await isAdmin()
   if (!admin) redirect(`/${params.locale}/dashboard`)
 

@@ -32,7 +32,7 @@ function isBootstrapSuperAdminEmail(email?: string | null) {
 
 async function getPrimaryEmail(userId: string) {
   try {
-    const user = await clerkClient.users.getUser(userId)
+    const user = await (await clerkClient()).users.getUser(userId)
     const primary = user.emailAddresses.find((entry) => entry.id === user.primaryEmailAddressId)
     return primary?.emailAddress ?? user.emailAddresses[0]?.emailAddress ?? null
   } catch (error) {

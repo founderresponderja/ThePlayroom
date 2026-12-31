@@ -4,11 +4,12 @@ import { db, clubs, events, reservations, eq, and } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ClubProfile from './ClubProfile'
 
-export default async function ClubProfilePage({
-  params,
-}: {
-  params: { locale: string; id: string }
-}) {
+export default async function ClubProfilePage(
+  props: {
+    params: Promise<{ locale: string; id: string }>
+  }
+) {
+  const params = await props.params;
   const { userId } = await auth()
 
   const club = await db.query.clubs.findFirst({

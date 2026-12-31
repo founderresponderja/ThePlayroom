@@ -4,7 +4,8 @@ import { db } from '@playroom/db'
 import { sql } from 'drizzle-orm'
 import VerificationClient from './VerificationClient'
 
-export default async function VerificationPage({ params }: { params: { locale: string } }) {
+export default async function VerificationPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

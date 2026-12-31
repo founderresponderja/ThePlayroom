@@ -4,7 +4,8 @@ import { db, eq } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import FeedClient from './FeedClient'
 
-export default async function FeedPage({ params }: { params: { locale: string } }) {
+export default async function FeedPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

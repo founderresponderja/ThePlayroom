@@ -28,12 +28,18 @@ export const metadata = {
 
 interface LocaleLayoutProps {
   children: ReactNode
-  params: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }
 
-export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
+export default async function LocaleLayout(props: LocaleLayoutProps) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
   if (!isSupportedLocale(params.locale)) {
     redirect('/pt')
   }

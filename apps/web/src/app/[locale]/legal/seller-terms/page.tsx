@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
-export default function SellerTermsPage({ params }: { params: { locale: string } }) {
+export default async function SellerTermsPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   return (
     <div>
       <Link

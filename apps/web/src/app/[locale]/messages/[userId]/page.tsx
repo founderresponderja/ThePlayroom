@@ -5,11 +5,12 @@ import { sql } from 'drizzle-orm'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import MessageThread from './MessageThread'
 
-export default async function MessagePage({
-  params,
-}: {
-  params: { locale: string; userId: string }
-}) {
+export default async function MessagePage(
+  props: {
+    params: Promise<{ locale: string; userId: string }>
+  }
+) {
+  const params = await props.params;
   const { userId: clerkId } = await auth()
   if (!clerkId) redirect(`/${params.locale}/sign-in`)
 

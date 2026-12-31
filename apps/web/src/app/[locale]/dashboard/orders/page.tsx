@@ -16,7 +16,8 @@ function statusLabel(status: string) {
   return labels[status] ?? status
 }
 
-export default async function BuyerOrdersPage({ params }: { params: { locale: string } }) {
+export default async function BuyerOrdersPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

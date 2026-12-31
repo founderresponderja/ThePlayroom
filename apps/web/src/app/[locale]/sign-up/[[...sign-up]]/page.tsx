@@ -4,10 +4,11 @@ import { redirect } from 'next/navigation'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 
 interface SignUpPageProps {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }
 
-export default async function SignUpPage({ params }: SignUpPageProps) {
+export default async function SignUpPage(props: SignUpPageProps) {
+  const params = await props.params;
   const { userId } = await auth()
   if (userId) {
     const user = await getCurrentUserByClerkId(userId)

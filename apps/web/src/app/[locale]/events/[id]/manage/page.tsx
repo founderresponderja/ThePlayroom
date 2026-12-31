@@ -5,11 +5,12 @@ import { sql } from 'drizzle-orm'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ManageEventClient from './ManageEventClient'
 
-export default async function ManageEventPage({
-  params,
-}: {
-  params: { locale: string; id: string }
-}) {
+export default async function ManageEventPage(
+  props: {
+    params: Promise<{ locale: string; id: string }>
+  }
+) {
+  const params = await props.params;
   const eventId = Number(params.id)
   if (!Number.isInteger(eventId) || eventId <= 0) {
     redirect(`/${params.locale}/events`)

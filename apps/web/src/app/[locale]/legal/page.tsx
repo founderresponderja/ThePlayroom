@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
-export default function LegalIndexPage({ params }: { params: { locale: string } }) {
+export default async function LegalIndexPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const links = [
     { href: 'terms', label: '📋 Termos de Uso' },
     { href: 'privacy', label: '🔒 Política de Privacidade / RGPD' },

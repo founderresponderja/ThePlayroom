@@ -7,7 +7,8 @@ import { applyRateLimit } from '@/lib/rate-limit-middleware'
 
 const idSchema = z.coerce.number().int().positive()
 
-export async function PATCH(_req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const admin = await getAdminContext()
   if (!admin.isAdmin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   if (!admin.appUserId) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })

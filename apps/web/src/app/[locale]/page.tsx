@@ -1,3 +1,4 @@
+import { use } from "react";
 import { BrandSymbol } from '../../components/BrandSymbol'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -6,12 +7,13 @@ import { setRequestLocale } from 'next-intl/server'
 import { BackButton } from '../../components/BackButton'
 
 interface PageProps {
-  params: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }
 
-export default function Page({ params }: PageProps) {
+export default function Page(props: PageProps) {
+  const params = use(props.params);
   setRequestLocale(params.locale)
   const hero = useTranslations('hero')
   const nav = useTranslations('nav')

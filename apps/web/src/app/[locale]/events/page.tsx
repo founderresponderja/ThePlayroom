@@ -3,7 +3,8 @@ import { db, events, reservations, eq, gte, and, or } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import EventsList from './EventsList'
 
-export default async function EventsPage({ params }: { params: { locale: string } }) {
+export default async function EventsPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
 
   let currentUser = null

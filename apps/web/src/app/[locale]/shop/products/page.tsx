@@ -4,11 +4,12 @@ import { db, products, shops, eq } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ProductsManager from './ProductsManager'
 
-export default async function ShopProductsPage({
-  params,
-}: {
-  params: { locale: string }
-}) {
+export default async function ShopProductsPage(
+  props: {
+    params: Promise<{ locale: string }>
+  }
+) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

@@ -4,10 +4,8 @@ import { db, reservations, events, eq } from '@playroom/db'
 import { notifyUser } from '@/lib/notifications'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const reservationId = Number(params.id)
   if (!Number.isInteger(reservationId) || reservationId <= 0) {
     return NextResponse.json({ error: 'Invalid reservation id' }, { status: 400 })
