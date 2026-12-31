@@ -1,7 +1,8 @@
 import { db, clubs, eq } from '@playroom/db'
 import ClubsList from './ClubsList'
 
-export default async function ClubsPage({ params }: { params: { locale: string } }) {
+export default async function ClubsPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const allClubs = await db.query.clubs.findMany({
     where: eq(clubs.verified, true),
     orderBy: (c, { asc }) => [asc(c.name)],

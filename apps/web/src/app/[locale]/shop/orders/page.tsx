@@ -3,13 +3,14 @@ import { redirect } from 'next/navigation'
 import { db, orders, orderItems, products, users, eq } from '@playroom/db'
 import OrdersClient from './OrdersClient'
 
-export default async function OrdersPage({
-  params,
-  searchParams,
-}: {
-  params: { locale: string }
-  searchParams: { success?: string }
-}) {
+export default async function OrdersPage(
+  props: {
+    params: Promise<{ locale: string }>
+    searchParams: Promise<{ success?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

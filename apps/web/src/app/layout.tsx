@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  const locale = headers().get('x-next-intl-locale') ?? cookies().get('NEXT_LOCALE')?.value ?? 'pt'
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = (await headers()).get('x-next-intl-locale') ?? (await cookies()).get('NEXT_LOCALE')?.value ?? 'pt'
 
   return (
     <html lang={locale} suppressHydrationWarning>

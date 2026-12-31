@@ -1,10 +1,8 @@
 import { NextResponse } from 'next/server'
 import { db, clubs, eq } from '@playroom/db'
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const club = await db.query.clubs.findFirst({
     where: eq(clubs.id, Number(params.id)),
   })

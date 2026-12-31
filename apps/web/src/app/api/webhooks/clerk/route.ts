@@ -162,7 +162,7 @@ export async function POST(req: Request) {
     return new Response('Missing webhook secret', { status: 500 })
   }
 
-  const headerPayload = headers()
+  const headerPayload = await headers()
   const svix_id = headerPayload.get('svix-id')
   const svix_timestamp = headerPayload.get('svix-timestamp')
   const svix_signature = headerPayload.get('svix-signature')

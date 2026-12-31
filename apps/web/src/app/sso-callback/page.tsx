@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 
 interface SsoCallbackPageProps {
-  searchParams?: Record<string, string | string[] | undefined>
+  searchParams?: Promise<Record<string, string | string[] | undefined>>
 }
 
 function toQueryString(searchParams?: Record<string, string | string[] | undefined>) {
@@ -20,6 +20,7 @@ function toQueryString(searchParams?: Record<string, string | string[] | undefin
   return query ? `?${query}` : ''
 }
 
-export default function SsoCallbackPage({ searchParams }: SsoCallbackPageProps) {
+export default async function SsoCallbackPage(props: SsoCallbackPageProps) {
+  const searchParams = await props.searchParams;
   redirect(`/pt/sso-callback${toQueryString(searchParams)}`)
 }

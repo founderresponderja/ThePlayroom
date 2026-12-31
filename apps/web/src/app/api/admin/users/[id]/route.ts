@@ -9,7 +9,8 @@ type UpdatePayload =
   | { action?: 'suspend'; deletedAt?: string }
   | { action: 'setRole'; adminRole: 'none' | 'admin' | 'super_admin' }
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminContext = await getAdminContext()
   if (!adminContext.isAdmin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   if (!adminContext.appUserId) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })

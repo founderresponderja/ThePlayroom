@@ -33,7 +33,7 @@ async function getAdminEmails() {
   const recipients = await Promise.all(
     adminUsers.map(async (adminUser) => {
       try {
-        const clerkUser = await clerkClient.users.getUser(adminUser.clerkUserId)
+        const clerkUser = await (await clerkClient()).users.getUser(adminUser.clerkUserId)
         const primary = clerkUser.emailAddresses.find((mail) => mail.id === clerkUser.primaryEmailAddressId)
         const email = primary?.emailAddress ?? clerkUser.emailAddresses[0]?.emailAddress
         if (!email) return null

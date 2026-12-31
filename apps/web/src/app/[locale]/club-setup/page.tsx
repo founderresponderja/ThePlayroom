@@ -4,7 +4,8 @@ import { db, clubs, eq } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ClubSetupClient from './ClubSetupClient'
 
-export default async function ClubSetupPage({ params }: { params: { locale: string } }) {
+export default async function ClubSetupPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

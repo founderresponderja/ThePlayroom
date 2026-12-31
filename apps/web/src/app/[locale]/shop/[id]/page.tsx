@@ -2,11 +2,12 @@ import { db, products, shops, eq } from '@playroom/db'
 import { redirect } from 'next/navigation'
 import ProductDetailClient from './ProductDetailClient'
 
-export default async function ProductDetailPage({
-  params,
-}: {
-  params: { locale: string; id: string }
-}) {
+export default async function ProductDetailPage(
+  props: {
+    params: Promise<{ locale: string; id: string }>
+  }
+) {
+  const params = await props.params;
   const productId = Number(params.id)
   const product = await db.query.products.findFirst({
     where: eq(products.id, productId),

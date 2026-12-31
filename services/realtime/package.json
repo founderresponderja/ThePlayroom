@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "ws": "^8.16.0",
-    "@playroom/core": "workspace:*"
+    "@playroom/core": "workspace:*",
+    "ws": "^8.23.4"
   }
 }

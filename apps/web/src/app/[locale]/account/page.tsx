@@ -4,7 +4,8 @@ import { db, subscriptions, eq } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import AccountClient from './AccountClient'
 
-export default async function AccountPage({ params }: { params: { locale: string } }) {
+export default async function AccountPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

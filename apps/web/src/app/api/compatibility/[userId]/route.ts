@@ -6,10 +6,8 @@ import { getCurrentUserByClerkId } from '@/lib/current-user'
 import { sql } from 'drizzle-orm'
 import { areUsersBlockedEitherDirection } from '@/lib/user-blocks'
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { userId: string } }
-) {
+export async function GET(_req: Request, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

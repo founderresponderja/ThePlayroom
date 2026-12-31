@@ -20,7 +20,8 @@ type SellerOrderRow = {
   }>
 }
 
-export default async function ShopOrdersPage({ params }: { params: { locale: string } }) {
+export default async function ShopOrdersPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

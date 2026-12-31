@@ -5,7 +5,8 @@ import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ProfileCompletionModal from './ProfileCompletionModal'
 import MatchesList from './MatchesList'
 
-export default async function MatchesPage({ params }: { params: { locale: string } }) {
+export default async function MatchesPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

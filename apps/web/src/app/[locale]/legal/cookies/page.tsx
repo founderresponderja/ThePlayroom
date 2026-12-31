@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
-export default function CookiesPage({ params }: { params: { locale: string } }) {
+export default async function CookiesPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   return (
     <div>
       <Link

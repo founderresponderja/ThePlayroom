@@ -4,11 +4,12 @@ import { db } from '@playroom/db'
 import { sql } from 'drizzle-orm'
 import OnboardingWizard from './OnboardingWizard'
 
-export default async function OnboardingPage({
-  params,
-}: {
-  params: { locale: string }
-}) {
+export default async function OnboardingPage(
+  props: {
+    params: Promise<{ locale: string }>
+  }
+) {
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

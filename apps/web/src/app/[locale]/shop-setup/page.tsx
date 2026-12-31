@@ -4,13 +4,14 @@ import { db, eq, shops } from '@playroom/db'
 import { getCurrentUserByClerkId } from '@/lib/current-user'
 import ShopSetupClient from './ShopSetupClient'
 
-export default async function ShopSetupPage({
-  params,
-  searchParams,
-}: {
-  params: { locale: string }
-  searchParams: { success?: string; refresh?: string }
-}) {
+export default async function ShopSetupPage(
+  props: {
+    params: Promise<{ locale: string }>
+    searchParams: Promise<{ success?: string; refresh?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { userId } = await auth()
   if (!userId) redirect(`/${params.locale}/sign-in`)
 

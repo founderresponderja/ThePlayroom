@@ -116,7 +116,7 @@ export async function PATCH(req: NextRequest) {
     if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 })
 
     if (payload.accountType || typeof payload.onboardingComplete === 'boolean') {
-      await clerkClient.users.updateUserMetadata(userId, {
+      await (await clerkClient()).users.updateUserMetadata(userId, {
         publicMetadata: {
           ...(payload.accountType ? { accountType: payload.accountType } : {}),
           ...(typeof payload.onboardingComplete === 'boolean' ? { onboardingComplete: payload.onboardingComplete } : {}),

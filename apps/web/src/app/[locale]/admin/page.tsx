@@ -6,7 +6,8 @@ import AdminDashboard from './AdminDashboard'
 
 export const dynamic = 'force-dynamic'
 
-export default async function AdminPage({ params }: { params: { locale: string } }) {
+export default async function AdminPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const admin = await isAdmin()
   if (!admin) redirect(`/${params.locale}/dashboard`)
 

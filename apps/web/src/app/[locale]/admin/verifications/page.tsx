@@ -15,7 +15,8 @@ type PendingVerificationRow = {
   accountType: string | null
 }
 
-export default async function AdminVerificationsPage({ params }: { params: { locale: string } }) {
+export default async function AdminVerificationsPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const admin = await isAdmin()
   if (!admin) redirect(`/${params.locale}/dashboard`)
 
